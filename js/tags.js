@@ -12,16 +12,12 @@
     const counts = new Map();
     cards.forEach((c) => tagsOf(c).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
     // 作品の多いタグから順に(同数なら登場順)
-    const links = [...counts].sort((a, b) => b[1] - a[1]).map(([tag, n]) => {
+    const links = [...counts].sort((a, b) => b[1] - a[1]).map(([tag]) => {
       const a = document.createElement("a");
       a.className = "tag-btn";
       a.href = (grid ? "#" : "tags.html#") + encodeURIComponent(tag);
       a.textContent = tag;
-      a.setAttribute("aria-label", `${tag}のプロジェクト ${n}件`);
       if (tag === current) a.setAttribute("aria-current", "page");
-      const num = document.createElement("small");
-      num.textContent = n;
-      a.append(num);
       return a;
     });
     list.replaceChildren(...links);
