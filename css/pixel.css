@@ -45,7 +45,7 @@ img[src$=".gif"], .marquee-runner { image-rendering: pixelated; }
 body { background: #dcd9e6; }
 
 /* Heroの背景が写真になったので、小さい文字のまわりを白くにじませて読みやすく */
-.hero-kicker, .hero-roles, .hero-roles + *, .scroll-hint, .hero-cta {
+.hero-kicker, .hero-roles, .hero-roles + *, .scroll-hint {
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 14px rgba(255, 255, 255, 0.8);
 }
 
@@ -57,7 +57,6 @@ body { background: #dcd9e6; }
 .hero-kicker { font-size: 0.66rem; margin-bottom: 10px; color: var(--ink-soft); }
 .hero-name { font-size: clamp(1.35rem, 2.5vw, 2.1rem); margin-bottom: 10px; }
 .hero-roles { font-size: 0.82rem; line-height: 1.8; }
-.hero-cta { font-size: 0.8rem; }
 
 /* Heroの文字を未来都市の世界観に: 名前は幅広の Michroma、小さい文字は等幅の Space Mono */
 .hero-name {
@@ -67,9 +66,9 @@ body { background: #dcd9e6; }
   letter-spacing: 0.06em;
   line-height: 1.35;
 }
-.hero-kicker, .hero-roles, .hero-roles + *, .hero-cta, .scroll-hint {
+.hero-kicker, .hero-roles, .hero-roles + *, .scroll-hint {
   font-family: "Space Mono", monospace;
 }
 .hero-kicker { letter-spacing: 0.24em; }
 .hero-roles, .hero-roles + * { font-size: 0.76rem; letter-spacing: 0.02em; }
-.hero-cta { letter-spacing: 0.06em; font-weight: 700; }
+
