@@ -5,7 +5,7 @@
    - Heroの背景: 2pxドットのディザ(js/main.js のシェーダー)
    - 写真・作品画像には何もかけない(成果物の見え方を変えないため)
    - 見出し: ほんのり発光 + 左右の色ズレ
-   - 区切り線・ヘッダー線・進捗バー: 点線
+   - 区切り線・進捗バー: 点線(ヘッダー下は細い実線)
    ============================================================ */
 
 .hero-gl { image-rendering: pixelated; }
@@ -24,13 +24,7 @@ img[src$=".gif"], .marquee-runner { image-rendering: pixelated; }
 /* ------------------------------------------------------------
    線を点線に
    ------------------------------------------------------------ */
-.site-header {
-  border-bottom: 0;
-  background-image: radial-gradient(circle, rgba(139, 134, 153, 0.55) 0.9px, transparent 1.2px);
-  background-size: 6px 2px;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-}
+.site-header { border-bottom: 1px solid rgba(111, 160, 200, 0.28); }   /* ヘッダー下は細い実線 */
 .history li { border-bottom-style: dotted !important; }
 .progress-bar {
   height: 4px;
@@ -96,10 +90,11 @@ body {
 .blob-d { background: #b6e2ee; }
 
 /* ヘッダーとマーキー: 画面表示の文字 */
-.nav a, .marquee-track { font-family: var(--font-hud); }
+.nav a { font-family: var(--font-hud); }
+.marquee-track { font-family: var(--font-future); }   /* 名前・見出しと同じ Michroma にそろえる */
 .nav a { letter-spacing: 0.08em; }
 .marquee { background: rgba(253, 253, 253, 0.5); backdrop-filter: blur(6px); }
-.marquee-track { font-weight: 400; letter-spacing: 0.22em; }
+.marquee-track { font-weight: 400; letter-spacing: 0.16em; }
 
 /* セクション見出し: [01] ABOUT ───── のように、地平線のような点線を伸ばす */
 .section-head { align-items: center; }
