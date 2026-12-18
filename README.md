@@ -26,6 +26,7 @@ index.html           トップページ(About / Projects / Contact)
 works/               各プロジェクトの詳細ページ
   uchinoko.html        うちの子製作所
   oogirinow.html       大喜利なう。
+  kakumitsu.html       カクミツ
   chuboworker.html     チューボーワーカー
   senryu.html          川柳なう。
   research-ui.html     Object-first or Task-first?(論文: Journal of the Science of Design)

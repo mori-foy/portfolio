@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>カクミツ — Minami Morikawa</title>
+<meta name="description" content="スマホで測るだけで金額が確定する、引っ越し見積もりサービスの企画・UI提案。日立製作所の夏季インターンシップで制作。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Michroma&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/pixel.css" />
+</head>
+<body>
+
+<!-- scroll progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- floating pastel blobs (parallax) -->
+<div class="blobs" aria-hidden="true">
+  <div class="blob blob-a" data-speed="0.15"></div>
+  <div class="blob blob-c" data-speed="0.10"></div>
+</div>
+
+<header class="site-header">
+  <a class="logo" href="../index.html">P<span class="logo-dot">.</span></a>
+  <nav class="nav">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#works">Projects</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <article class="wp">
+
+    <a class="wp-back reveal" href="../index.html#works">← Projects に戻る</a>
+
+    <!-- ▼▼ タイトルまわり ▼▼ -->
+    <header class="wp-head">
+      <p class="wp-meta reveal">Service Planning / 2026</p>
+      <h1 class="wp-title" data-split>カクミツ</h1>
+      <p class="wp-sub reveal delay-1">スマホで完結する、引っ越しの確定見積もり</p>
+      <div class="wp-tags reveal delay-1">
+        <span>サービスデザイン</span><span>リサーチ</span><span>UI/UXデザイン</span><span>インターンシップ</span>
+      </div>
+    </header>
+
+    <!-- ▼▼ メインビジュアル ▼▼ -->
+    <div class="wp-hero wp-hero-photo reveal">
+      <img decoding="async" src="../assets/card_kakumitsu.webp" alt="カクミツのメインビジュアル。部屋をスキャンする画面と、ローポリの家具" />
+    </div>
+
+    <!-- ▼▼ サービス概要 ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">01</span>Overview — 撮るだけで、見積もりが確定する。</h2>
+      <p>「カクミツ」は、スマホのカメラで荷物量を測り、確定した金額をその場で先払いできる引っ越し見積もりサービスの提案です。訪問見積もりの「正確さ」と、Web見積もりの「速さ」を両立させます。</p>
+      <svg class="wp-quad" viewBox="0 0 400 312" role="img" aria-label="正確さと速さの2軸で比べた図。訪問見積もりは正確だが遅い、Web見積もりは速いが不正確、カクミツは速くて正確">
+        <rect x="34" y="26" width="346" height="250" rx="6" fill="#eaf4fa"/>
+        <path d="M207 26V276M34 151H380" stroke="#a9c3d3" stroke-dasharray="6 6" fill="none"/>
+        <path d="M34 280V18M30 276H388" stroke="#4a4655" stroke-width="2" fill="none"/>
+        <path d="M34 10l-6 10h12zM396 276l-10-6v12z" fill="#4a4655"/>
+        <path d="M152 88h50M294 190v-28" stroke="#2f78e6" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+        <path d="M212 88l-10-6v12zM294 152l-6 10h12z" fill="#2f78e6"/>
+        <circle cx="102" cy="88" r="48" fill="#fff" stroke="#8fa6b5"/>
+        <circle cx="294" cy="232" r="40" fill="#fff" stroke="#8fa6b5"/>
+        <circle cx="294" cy="88" r="62" fill="#2f78e6"/>
+        <g text-anchor="middle" font-weight="700" fill="#4a4655">
+          <text x="102" y="86" font-size="13">訪問見積もり</text><text x="102" y="104" font-size="11" font-weight="400">正確だが遅い</text>
+          <text x="294" y="230" font-size="12">Web見積もり</text><text x="294" y="246" font-size="11" font-weight="400">速いが不正確</text>
+          <text x="294" y="87" font-size="20" fill="#fff">カクミツ</text><text x="294" y="108" font-size="13" fill="#fff">速くて、正確</text>
+        </g>
+        <g font-size="13" font-weight="700" fill="#4a4655"><text x="46" y="18">正確さ</text><text x="380" y="300" text-anchor="end">速さ</text></g>
+      </svg>
+      <div class="wp-hiw">
+        <div><span class="wp-hiw-label">Who</span><span class="wp-hiw-text">引っ越しを控えた忙しい人</span><span class="wp-hiw-tail">が</span></div>
+        <div><span class="wp-hiw-label">Why</span><span class="wp-hiw-text">訪問なしで金額を確定する</span><span class="wp-hiw-tail">ための</span></div>
+        <div><span class="wp-hiw-label">How</span><span class="wp-hiw-text">スマホ見積もりサービス</span></div>
+      </div>
+    </section>
+
+    <!-- ▼▼ 担当・期間・ツール ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">02</span>Project Info</h2>
+      <dl class="wp-info">
+        <div><dt>担当</dt><dd>リサーチ・UI/UXデザイン・ビジュアル制作</dd></div>
+        <div><dt>ツール</dt><dd>
+          <div class="tool-icons wp-tools">
+            <span class="tool-icon tool-openai" title="ChatGPT"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#000" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span>
+            <span class="tool-icon tool-miro" title="Miro"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#050038" d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg></span>
+            <span class="tool-icon tool-ai" title="Illustrator">Ai</span>
+            <span class="tool-icon tool-figma" title="Figma"><svg viewBox="0 0 38 57" width="11" height="16" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5C19 23.253 23.253 19 28.5 19C33.747 19 38 23.253 38 28.5C38 33.747 33.747 38 28.5 38C23.253 38 19 33.747 19 28.5Z"/><path fill="#0acf83" d="M0 47.5C0 42.253 4.253 38 9.5 38H19V47.5C19 52.747 14.747 57 9.5 57C4.253 57 0 52.747 0 47.5Z"/><path fill="#ff7262" d="M19 0V19H28.5C33.747 19 38 14.747 38 9.5C38 4.253 33.747 0 28.5 0H19Z"/><path fill="#f24e1e" d="M0 9.5C0 14.747 4.253 19 9.5 19H19V0H9.5C4.253 0 0 4.253 0 9.5Z"/><path fill="#a259ff" d="M0 28.5C0 33.747 4.253 38 9.5 38H19V19H9.5C4.253 19 0 23.253 0 28.5Z"/></svg></span>
+          </div>
+        </dd></div>
+        <div><dt>製作期間</dt><dd>3日間(2026年8月26日〜28日)</dd></div>
+        <div><dt>メンバー</dt><dd>1人(1日目の調査のみグループ)</dd></div>
+        <div><dt>製作形態</dt><dd>日立製作所 夏季インターンシップ</dd></div>
+      </dl>
+    </section>
+
+    <!-- ▼▼ 背景 ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">03</span>Background — 「早い」か「正確」かの二択</h2>
+      <p>インターンシップのテーマは「引っ越しに関わる働き方のデザイン」。見積もりの現状を調べると、2つの方法のどちらにも無理がありました。</p>
+      <div class="wp-origin-grid">
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">訪問見積もり</span>
+          <img class="wp-origin-img wp-origin-img-illust" decoding="async" src="../assets/kakumitsu_visit.webp" alt="待っている引っ越し業者と、遅れて走ってくるお客さんのイラスト" loading="lazy" />
+          <h4>正確だが、遅い</h4>
+          <p>日程調整が必要で、すぐに金額が分からない。留守や遅刻で、営業もお客さんも時間を失う。他社に決まれば、訪問の手間は報われない。</p>
+        </div>
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">Web見積もり</span>
+          <img class="wp-origin-img wp-origin-img-illust" decoding="async" src="../assets/kakumitsu_web.webp" alt="追加料金をめぐって、引っ越し業者とお客さんが揉めているイラスト" loading="lazy" />
+          <h4>速いが、正確でない</h4>
+          <p>間取りと人数から予測するだけで、家具のサイズは曖昧。入力すると営業メールが大量に届き、当日は荷物の差で追加請求のトラブルに。</p>
+        </div>
+      </div>
+      <p class="wp-origin-conclusion"><span>課題</span><br />早さと正確さが両立できず、<br />そのしわ寄せが当日の現場に集中している</p>
+    </section>
+
+    <!-- ▼▼ できること ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">04</span>How it works — 測る・確定する・支払うまで</h2>
+      <div class="wp-flow wp-flow-6">
+        <figure>
+          <img decoding="async" src="../assets/kakumitsu_scan.webp" alt="部屋をスキャンし、ソファの寸法を検出している画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">1</span>部屋をスキャン</figcaption>
+        </figure>
+        <figure>
+          <img decoding="async" src="../assets/kakumitsu_list.webp" alt="計測した家具が寸法つきで並ぶ一覧画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">2</span>家具を自動で計測</figcaption>
+        </figure>
+        <figure>
+          <img decoding="async" src="../assets/kakumitsu_sort.webp" alt="家具を長押しして処分か新居かに仕分ける画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">3</span>運ぶ物を仕分け</figcaption>
+        </figure>
+        <figure>
+          <img decoding="async" src="../assets/kakumitsu_result.webp" alt="見積もり金額60,000円と内訳の画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">4</span>金額が確定</figcaption>
+        </figure>
+        <figure>
+          <img decoding="async" src="../assets/kakumitsu_pay.webp" alt="支払い方法を選ぶ画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">5</span>その場で先払い</figcaption>
+        </figure>
+        <figure>
+          <img decoding="async" src="../assets/kakumitsu_done.webp" alt="予約完了の画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">6</span>予約完了</figcaption>
+        </figure>
+      </div>
+      <p style="margin-top: 20px;">部屋をぐるっと撮影すると、家具ごとの寸法と荷物量を自動で計測。見積もり金額が出たら、その場で先払いして予約が完了します。当日の追加請求をなくす仕組みです。</p>
+      <h3 class="wp-subhead">働き方はこう変わる</h3>
+      <table class="wp-table">
+        <thead><tr><th></th><th>これまで</th><th>カクミツ</th></tr></thead>
+        <tbody>
+          <tr><td>利用者</td><td>訪問の立ち会いが必要。当日に追加料金を請求されることも</td><td>スマホで測るだけで金額が確定。追加請求の心配がない</td></tr>
+          <tr><td>営業</td><td>留守や遅刻に振り回され、契約にならない訪問も多い</td><td>訪問せずに荷物量が分かり、確度の高い案件に集中できる</td></tr>
+          <tr><td>作業員</td><td>荷物量の差で、当日にお客さんと料金交渉になる</td><td>支払いは事前に完了。引っ越し作業だけに集中できる</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ▼▼ UI ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">05</span>UI — 「何を測っているか」が分かる安心感</h2>
+      <p>レビューでは「部屋の中をスキャンするのは、プライバシーの観点からあまりやりたくない」という声がありました。そこで、測っているのは寸法だけだと、画面を見れば分かるUIにしました。</p>
+      <div class="wp-ui">
+        <div class="wp-ui-row">
+          <div class="wp-ui-shot">
+            <img decoding="async" src="../assets/kakumitsu_ui1.webp" alt="家具の角を点で示したスキャン画面" loading="lazy" />
+          </div>
+          <div class="wp-ui-callouts">
+            <div class="wp-ui-callout">
+              <h4>点だけを表示し、「測っているだけ」と伝える</h4>
+              <p>計測中は、家具の角を点で示す表示に。カメラが何を測っているのかが直感的に分かり、室内の画像は取得していないことが伝わる。</p>
+            </div>
+          </div>
+        </div>
+        <div class="wp-ui-row wp-ui-row-rev">
+          <div class="wp-ui-shot">
+            <img decoding="async" src="../assets/kakumitsu_ui2.webp" alt="家具がローポリのアイコンで並ぶ一覧" loading="lazy" />
+          </div>
+          <div class="wp-ui-callouts">
+            <div class="wp-ui-callout">
+              <h4>写真ではなく、ローポリで表示</h4>
+              <p>計測した家具は、実写ではなくローポリのアイコンで一覧に。画像を保存していないことを見た目で伝える。</p>
+            </div>
+          </div>
+        </div>
+        <div class="wp-ui-row">
+          <div class="wp-ui-shot">
+            <img decoding="async" src="../assets/kakumitsu_ui3.webp" alt="本棚のカードを粗大ごみの枠へ運んでいる画面" loading="lazy" />
+          </div>
+          <div class="wp-ui-callouts">
+            <div class="wp-ui-callout">
+              <h4>仕分けは、長押ししてドロップするだけ</h4>
+              <p>フォームの選択やチェックボックスではなく、物を実際に動かす感覚に。「これは捨てる、これは運ぶ」という引っ越し前の判断を、そのままUIに写した。</p>
+            </div>
+          </div>
+        </div>
+        <div class="wp-ui-row wp-ui-row-rev">
+          <div class="wp-ui-shot">
+            <img decoding="async" src="../assets/kakumitsu_ui4.webp" alt="確定見積金額が大きく表示された画面" loading="lazy" />
+          </div>
+          <div class="wp-ui-callouts">
+            <div class="wp-ui-callout">
+              <h4>確定金額をいちばん大きく</h4>
+              <p>見積もり結果では確定金額を最も大きく示し、内訳を添える。後から金額が変わらないことがひと目で分かる。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▼▼ 進め方 ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">06</span>Process — 3日間で、調査から提案まで</h2>
+      <div class="wp-cards3">
+        <div><h3>1日目</h3><p>グループで、引っ越しに<br />関わる仕事を調査</p></div>
+        <div><h3>2日目</h3><p>現状と課題を整理し、<br />既存のWeb見積もりを検証</p></div>
+        <div><h3>3日目</h3><p>UIを制作し、レビューを<br />反映して最終発表</p></div>
+      </div>
+    </section>
+
+    <!-- ▼▼ 振り返り ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">07</span>Learning — 論点に優先順位をつける</h2>
+      <div class="wp-origin-grid">
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">評価されたこと</span>
+          <h4>課題の掘り下げと、伝わる可視化</h4>
+          <p>具体的なユースケースや実体験から問題と原因を掘り下げた点と、検討内容を分かりやすく可視化し、フィードバックも反映した点を評価いただきました。</p>
+        </div>
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">次に活かすこと</span>
+          <h4>優先度の高い論点を軸に整理する</h4>
+          <p>複数の解決策がある中で、優先度の高い論点を軸に整理できると、より具体的に検討を重ねられるとご指摘をいただきました。計測精度の検証や、先払い後の変更・キャンセルのルール設計も今後の課題です。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wp-back-bottom-wrap reveal">
+      <a class="wp-back-bottom" href="../index.html#works">← Projects に戻る</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Minami Morikawa — made with soft colors</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
