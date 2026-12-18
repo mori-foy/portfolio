@@ -59,8 +59,14 @@ void main(){
   float asp = uRes.x / uRes.y;
   vec2 p = vec2(uv.x * asp, uv.y);
 
-  // 背景は白のまま(グラデーションなし)
-  vec3 col = vec3(0.992);
+  // 背景: ゲームの空のように、上から下へ段々に変わるパステル。境目はドットのディザ
+  vec3 top = vec3(0.835, 0.820, 0.945);   // ラベンダー
+  vec3 mid = vec3(0.840, 0.910, 0.975);   // 水色
+  vec3 bot = vec3(0.992);                 // 白
+  float t = uv.y;
+  vec3 col = t > 0.5 ? mix(mid, top, smoothstep(0.5, 1.0, t)) : mix(bot, mid, smoothstep(0.0, 0.5, t));
+  const float LV = 40.0;
+  col = floor(col * LV + bayer4(fc)) / LV;
 
   // 一粒ずつパラパラ降るドット。奥(小さく・遅く・淡い)→手前(大きく・速く・濃い)の6層。
   // マウスを動かすと手前の層ほど大きくずれて、奥行き(視差)が出る。
@@ -86,7 +92,10 @@ void main(){
     if(!hit) continue;
     // 明るさは段階的に(ゲームの点滅のように、ゆっくり)
     float tw = floor(2.99 * (0.5 + 0.5 * sin(uT * 0.9 + h21(id) * 40.0))) / 2.0;
-    float a = mix(0.35, 1.0, z) * (0.6 + 0.4 * tw);
+    // 上半分で自然に消える(段階的に薄くなる)
+    float life = floor(3.99 * smoothstep(0.42, 0.85, uv.y)) / 3.0;
+    if(life <= 0.0) continue;
+    float a = mix(0.35, 1.0, z) * (0.6 + 0.4 * tw) * life;
     vec3 c = dotColor(h21(id + 11.3));
     if(star && g.x == 1.0 && g.y == 1.0) c = mix(c, vec3(1.0), 0.55);   // 十字の中心は白く光る
     col = mix(col, c, a);
