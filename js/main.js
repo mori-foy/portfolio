@@ -105,37 +105,23 @@ void main(){
     col = floor(col * LV + bayer4(fc)) / LV;
   }
 
-  // 一粒ずつパラパラ降るドット。奥(小さく・遅く・淡い)→手前(大きく・速く・濃い)の6層。
-  // マウスを動かすと手前の層ほど大きくずれて、奥行き(視差)が出る。
-  for(int i = 0; i < 6; i++){
-    float z = float(i) / 5.0;
-    float fi = float(i);
-    float cell = mix(9.0, 38.0, z);                 // 粒の間隔
-    float u = z > 0.5 ? 2.0 : 1.0;                  // 1マスの大きさ(手前は2倍)
-    bool star = false;                               // 十字は使わず、すべて一粒の四角
-    float sz = star ? 3.0 * u : u;
-    float spd = mix(3.0, 26.0, z * z);              // 落ちる速さ
-    vec2 q = fc + floor((uMouse - 0.5) * uRes * mix(0.004, 0.07, z * z));
-    q.x += fi * 37.0;
-    q.y += floor(uT * spd) + fi * 91.0;              // 1マスずつカクッと落ちる
-    vec2 id = floor(q / cell);
-    vec2 f = q - id * cell;
-    if(h21(id + fi * 17.1) > mix(0.035, 0.06, z)) continue;   // まばらに
-    vec2 pos = floor(vec2(h21(id + 3.1), h21(id + 7.7)) * (cell - sz));
-    vec2 g = floor((f - pos) / u);
-    bool hit = star
-      ? (g.x >= 0.0 && g.x <= 2.0 && g.y >= 0.0 && g.y <= 2.0 && abs(g.x - 1.0) + abs(g.y - 1.0) <= 1.0)
-      : (g.x == 0.0 && g.y == 0.0);
-    if(!hit) continue;
-    // 明るさは段階的に(ゲームの点滅のように、ゆっくり)
-    float tw = floor(2.99 * (0.5 + 0.5 * sin(uT * 0.9 + h21(id) * 40.0))) / 2.0;
-    // 上半分で自然に消える(段階的に薄くなる)
-    float life = floor(3.99 * smoothstep(0.42, 0.85, uv.y)) / 3.0;
-    if(life <= 0.0) continue;
-    float a = mix(0.35, 1.0, z) * (0.6 + 0.4 * tw) * life;
-    vec3 c = dotColor(h21(id + 11.3));
-    if(star && g.x == 1.0 && g.y == 1.0) c = mix(c, vec3(1.0), 0.55);   // 十字の中心は白く光る
-    col = mix(col, c, a);
+  // 画面に一粒だけ、上から降ってきて上半分で消えるドット。
+  // 1粒が消えたら、別の場所・別の奥行きで次の1粒が降り始める。
+  {
+    const float P = 4.5;                               // 1粒の寿命(秒)
+    float cyc = floor(uT / P);
+    float ph = fract(uT / P);
+    float z = h21(vec2(cyc, 2.7));                     // 奥行き(0=奥, 1=手前)
+    float sz = z > 0.5 ? 4.0 : 3.0;                    // 手前は少し大きい(1マス=2px)
+    vec2 par = floor((uMouse - 0.5) * uRes * mix(0.004, 0.07, z * z));
+    float x = floor(mix(0.08, 0.92, h21(vec2(cyc, 1.3))) * uRes.x);
+    float y = floor(uRes.y * (0.97 - ph * mix(0.35, 0.55, z)));   // 1マスずつカクッと落ちる
+    vec2 d = fc + par - vec2(x, y);
+    if(d.x >= 0.0 && d.x < sz && d.y >= 0.0 && d.y < sz){
+      float life = floor(3.99 * (1.0 - smoothstep(0.55, 1.0, ph))) / 3.0;   // 段階的に消える
+      float a = mix(0.8, 1.0, z) * life;
+      col = mix(col, mix(dotColor(h21(vec2(cyc, 5.9))), vec3(1.0), 0.45), a);   // 空の上でも見えるよう明るめに
+    }
   }
 
   gl_FragColor = vec4(min(col, vec3(0.992)), 1.0);
