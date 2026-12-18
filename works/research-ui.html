@@ -62,13 +62,10 @@
     <section class="wp-section reveal">
       <h2><span class="wp-section-num">01</span>Overview — UIの「順序」は使いやすさを変えるか</h2>
       <p>
-        スマートフォンのUIには、大きく分けて2つの操作順序があります。
-        商品や口座など<strong>対象を先に選んでから操作する</strong>オブジェクト指向UI(OUI)と、
-        「振込」「購入」など<strong>操作を先に選んでから対象を決める</strong>タスク指向UI(TUI)です。
+        スマートフォンのUIには、大きく分けて2つの操作順序があります。商品や口座など<strong>対象を先に選んでから操作する</strong>オブジェクト指向UI(OUI)と、「振込」「購入」など<strong>操作を先に選んでから対象を決める</strong>タスク指向UI(TUI)です。
       </p>
       <p>
-        どちらが使いやすいかは、一般論では決まりません。
-        そこで、課題の性質とUIの順序の組み合わせによって、脳の負担や使いやすさがどう変わるのかを比べました。
+        どちらが使いやすいかは、一般論では決まりません。そこで、課題の性質とUIの順序の組み合わせによって、脳の負担や使いやすさがどう変わるのかを比べました。
       </p>
       <div class="wp-origin-pair">
         <div class="wp-origin-card">
@@ -103,12 +100,16 @@
 
     <!-- ▼▼ 実験 ▼▼ -->
     <section class="wp-section reveal">
-      <h2><span class="wp-section-num">03</span>Method — 4つの指標で同時に測る</h2>
+      <h2><span class="wp-section-num">03</span>Method — 8つの画面を作り、4つの指標で同時に測る</h2>
       <p>
-        参加者19名が、「ATMでの振込」と「ショッピング」の2つの課題を、
-        それぞれOUI版とTUI版のアプリで行いました(4つのアプリと課題の組み合わせ)。
-        振込は相手と金額が指示で決まっていて手順が明確な課題、
-        ショッピングはカテゴリと数量だけが決まっていて、候補の中から商品を探す必要がある課題です。
+        実験のために、メモ・ATM・写真・ショッピングの4つのアプリを、それぞれOUI版とTUI版の2通りずつ、計8画面制作しました。UIの「順序」以外の差が出ないよう、すべて白黒・同じフォント・iPhone 13サイズの枠にそろえています。
+      </p>
+      <figure class="wp-shot wp-shot-logo wp-shot-flush" style="margin: 28px 0;">
+        <img decoding="async" src="../assets/research_screens.webp" alt="メモ・ATM・写真・ショッピングの4アプリについて、OUI版とTUI版の画面を並べた図" loading="lazy" />
+        <figcaption>実験用に制作した8つの画面(左:OUI / 右:TUI)</figcaption>
+      </figure>
+      <p>
+        参加者19名(20〜23歳)が、8つの条件をランダムな順番で1回ずつ操作しました。なかでも注目したのが、ATMの振込とショッピングの比較です。振込は相手と金額が指示で決まっていて、あとは手順をこなすだけの課題。ショッピングはカテゴリと数量しか決まっておらず、候補の中から商品を見比べて選ぶ必要がある課題です。
       </p>
       <div class="wp-hiw">
         <div><span class="wp-hiw-label">1</span><span class="wp-hiw-text">脳活動</span><span class="wp-hiw-tail">額に着けた2チャンネルのウェアラブルfNIRSで計測</span></div>
@@ -125,8 +126,7 @@
     <section class="wp-section reveal">
       <h2><span class="wp-section-num">04</span>Result — 課題に合う順序なら、4つの指標がそろって良くなる</h2>
       <p>
-        課題に合う順序(振込はTUI、ショッピングはOUI)で操作したときは、
-        合わない順序のときに比べて、4つの指標がすべて同じ方向に良くなりました。
+        課題に合う順序(振込はTUI、ショッピングはOUI)で操作したときは、合わない順序のときに比べて、4つの指標がすべて同じ方向に良くなりました。
       </p>
       <div class="wp-kpi-grid">
         <div class="wp-kpi-card">
@@ -146,13 +146,16 @@
           <p class="wp-kpi-value">35<span class="wp-kpi-unit"> / 38回</span></p>
         </div>
       </div>
+      <div class="wp-gallery" style="margin: 12px 0 20px;">
+        <figure class="wp-shot wp-shot-logo"><img decoding="async" src="../assets/research_fig_hbt.webp" alt="参加者ごとの額の脳血流変化。Fp1では課題に合う順序のほうが低い" loading="lazy" /><figcaption>参加者ごとの脳血流変化(上:Fp1 / 下:Fp2)</figcaption></figure>
+        <figure class="wp-shot wp-shot-logo"><img decoding="async" src="../assets/research_fig_trajectory.webp" alt="課題中の脳血流変化の推移。合わない順序のほうが一貫して高い" loading="lazy" /><figcaption>課題中の脳血流変化の推移</figcaption></figure>
+      </div>
       <figure class="wp-shot wp-shot-logo wp-shot-flush" style="margin-top: 12px;">
         <img decoding="async" src="../assets/research_abstract.webp" alt="グラフィカルアブストラクト。ATM振込とショッピングの2課題で、OUIとTUIの画面構成と、4つの指標の比較結果を示した図" loading="lazy" />
         <figcaption>グラフィカルアブストラクト</figcaption>
       </figure>
       <p style="margin-top: 20px; font-size: 0.82rem; color: var(--ink-soft);">
-        ※探索的な研究です。今回の実験ではUIの順序と課題の内容が対応しているため、
-        結果はこの組み合わせについてのもので、UIの構造一般についての結論ではありません。
+        ※探索的な研究です。今回の実験ではUIの順序と課題の内容が対応しているため、結果はこの組み合わせについてのもので、UIの構造一般についての結論ではありません。
       </p>
     </section>
 
@@ -160,9 +163,7 @@
     <section class="wp-section reveal">
       <h2><span class="wp-section-num">05</span>Takeaway — 画面は、ユーザーの考える順番に合わせる</h2>
       <p>
-        手順が決まっている振込では「何をするか」から、比べて選ぶ買い物では「どれにするか」から始まるUIが、
-        エラーも時間も脳の負担も小さくなりました。
-        UIの良し悪しは画面単体ではなく、<strong>ユーザーが課題をどんな順番で考えるか</strong>との組み合わせで決まる可能性があります。
+        手順が決まっている振込では「何をするか」から、比べて選ぶ買い物では「どれにするか」から始まるUIが、エラーも時間も脳の負担も小さくなりました。UIの良し悪しは画面単体ではなく、<strong>ユーザーが課題をどんな順番で考えるか</strong>との組み合わせで決まる可能性があります。
       </p>
       <p class="wp-origin-conclusion">
         <span>デザインで大切にしていること</span><br />
