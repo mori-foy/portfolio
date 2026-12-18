@@ -200,3 +200,27 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
   font-synthesis-weight: none;   /* Michroma に偽の太字をかけない */
   letter-spacing: 0.04em;
 }
+
+/* ------------------------------------------------------------
+   ピンク・ラベンダーのグラデーションを、白と水色に置き換え
+   (作品ページの3枚カード・結論ボックス・浮かぶ画像の光・タグ類)
+   ------------------------------------------------------------ */
+.wp-cards3 > div {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 0 1px rgba(111, 140, 200, 0.12), 0 10px 26px rgba(111, 140, 200, 0.12);
+}
+.wp-cards3 > div h3 { color: #3f8fb0; }
+.wp-origin-conclusion {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(214, 238, 247, 0.75));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-left: 3px solid var(--accent-sky);
+}
+.wp-float-grounded::before {
+  background: radial-gradient(ellipse at center, rgba(190, 228, 242, 0.7), rgba(225, 240, 248, 0.35) 60%, transparent 78%);
+}
+.skill-tags li, .work-modal-tags span {
+  background: linear-gradient(120deg, rgba(214, 236, 247, 0.8), rgba(255, 255, 255, 0.9));
+}
+.award-badge { background: linear-gradient(120deg, rgba(207, 232, 245, 0.85), rgba(255, 255, 255, 0.95)); }
+.wp-cards3 > div p { color: var(--ink); }
