@@ -116,12 +116,11 @@ void main(){
     vec2 tuv = coverUV(uv);
     vec2 px = 1.0 / uRes;
     if(uMix < 1.0){
-      // タワーから外へ、粗いドットの粒で東京が未来の街に置き換わる(一度変わった粒は戻らないのでちらつかない)
-      vec2 fromTower = (tuv - TOWER1) / 0.87 * max(vec2(asp, 1.0), vec2(1.0, 1.0 / asp));
-      float dist = length(fromTower) / length(vec2(asp, 1.0)) * min(1.0, asp);
+      // 左から右へ、粗いドットの粒で東京が未来の街に置き換わる(一度変わった粒は戻らないのでちらつかない)
+      // 境目の幅 0.22 は、走る子の入れ替え(下の WIPE)とそろえる
       vec2 cell = floor(fc / 3.0);
       float th = 0.04 + 0.92 * mix(h21(cell), bayer4(cell), 0.35);
-      gM = step(th, (uMix * 1.5 - dist) / 0.42);
+      gM = step(th, (uMix * 1.22 - uv.x) / 0.22);
     }
     float ca = 0.6 * px.x;                                   // 左右の色ズレ
     col = vec3(img(tuv + vec2(ca, 0.0)).r, img(tuv).g, img(tuv - vec2(ca, 0.0)).b);
@@ -264,6 +263,20 @@ void main(){
       const loaderNum = document.getElementById("loaderNum");
       const loaderBar = document.getElementById("loaderBar");
 
+      // 走る子も、街の境目が通りすぎるのに合わせて左から右へ入れ替える
+      const WIPE = 0.22;
+      const runnerNow = document.querySelector(".runner-now");
+      const runnerNext = document.querySelector(".marquee-runner");
+      function swapRunner(e) {
+        if (!root.classList.contains("is-swapping")) return;
+        const a = runnerNow.getBoundingClientRect(), b = runnerNext.getBoundingClientRect();
+        const dot = a.width / 72;   // ドット絵の1マスずつ進める
+        const x = Math.round((e * (1 + WIPE) - WIPE / 2) * glCanvas.clientWidth / dot) * dot;
+        const cut = (v, w) => Math.min(Math.max(v, 0), w);
+        runnerNow.style.clipPath = `inset(0 0 0 ${cut(x - a.left, a.width)}px)`;
+        runnerNext.style.clipPath = `inset(0 ${cut(b.right - x, b.width)}px 0 0)`;
+      }
+
       function stepIntro(now) {
         const t = now - intro.start;
         if (!intro.morph) {
@@ -272,15 +285,24 @@ void main(){
           intro.shown = Math.max(intro.shown, Math.min(goal, intro.shown + 0.03));   // 数字は飛ばさず、戻さない
           loaderNum.textContent = String(Math.round(intro.shown * 100)).padStart(3, "0");
           loaderBar.style.transform = `scaleX(${intro.shown})`;
-          if (intro.shown >= 0.995) { intro.morph = now; root.classList.add("is-morphing"); }
+          if (intro.shown >= 0.995) {
+            intro.morph = now;
+            if (root.classList.contains("is-loading")) root.classList.add("is-swapping");
+            root.classList.add("is-morphing");
+          }
           else if (t > MAX_WAIT) showSite();   // 回線がとても遅いときは先に文字を出し、街は読み込めしだい切り替える
           return;
         }
         const p = Math.min((now - intro.morph) / MORPH, 1);
         const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         if (!intro.noTokyo) gl.uniform1f(uMix, p >= 1 ? 1 : e * 0.999);
+        swapRunner(e);
         if (p > 0.5) showSite();
-        if (p >= 1) { intro.release(); intro = null; root.classList.remove("is-morphing"); }
+        if (p >= 1) {
+          intro.release(); intro = null;
+          root.classList.remove("is-morphing", "is-swapping");
+          runnerNow.style.clipPath = runnerNext.style.clipPath = "";
+        }
       }
 
       let clock = 0, lastNow = performance.now();   // 止まっている間は進めない(再開時に景色が飛ばないように)

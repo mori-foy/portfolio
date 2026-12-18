@@ -491,17 +491,13 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .site-header, .scroll-hint, .marquee, .veil, .site-footer { transition: opacity 0.9s ease; }
 .is-loading .site-header, .is-loading .scroll-hint, .is-loading .marquee, .is-loading .veil, .is-loading .site-footer, .is-loading .progress-bar { opacity: 0; pointer-events: none; }
 
-/* ローディング中だけ走る「今の自分」。Hero の子と足元・中心をそろえ、足元から上へ段階的に入れ替わる */
+/* ローディング中だけ走る「今の自分」。Hero の子と足元・中心をそろえ、街の境目に合わせて左から右へ入れ替わる(js/main.js の swapRunner) */
 .marquee-wrap { --rw: clamp(92px, 12vw, 156px); }
 .runner-now { display: none; }
-.is-loading .runner-now, .is-morphing .runner-now {
+.is-loading .runner-now, .is-swapping .runner-now {
   display: block; position: absolute; z-index: 2; pointer-events: none; image-rendering: pixelated;
   width: calc(var(--rw) * 1.6); height: auto;
   right: calc(clamp(20px, 8vw, 90px) - var(--rw) * 0.3);
   bottom: calc(100% - var(--rw) * 0.133);   /* GIF の足の下の余白ぶん下げる */
-  clip-path: inset(0 0 100% 0); transition: clip-path 0.7s steps(12);
 }
-.is-loading .runner-now { clip-path: inset(0); }
-/* 2人の大きさが違うので、切れ目の高さが毎コマ同じになる範囲(113.3% → -46.7%)で動かす */
-.marquee-runner { clip-path: inset(-46.7% 0 0 0); transition: clip-path 0.7s steps(12); }
-.is-loading .marquee-runner { clip-path: inset(113.3% 0 0 0); }
+.is-loading .marquee-runner, .is-swapping .marquee-runner { clip-path: inset(0 100% 0 0); }
