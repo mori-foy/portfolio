@@ -32,6 +32,7 @@ precision highp float;
 uniform vec2 uRes;
 uniform float uT;
 uniform vec2 uMouse;
+uniform vec2 uPan;
 uniform sampler2D uImg;
 uniform vec2 uImgSize;
 uniform float uReady;
@@ -61,7 +62,7 @@ vec2 coverUV(vec2 uv){
   // 空を多く見せる: 画像を下にずらす。上にはみ出した分は画像の一番上の空の色が続く
   float cy = 0.65;
   vec2 sway = vec2(sin(uT * 0.13), cos(uT * 0.09)) * vec2(0.012, 0.008);   // 何もしなくてもゆっくり漂う
-  return (uv - 0.5) * s + vec2(0.5, cy) + (uMouse - 0.5) * vec2(-0.06, 0.035) + sway;   // マウスで大きめに揺れる
+  return (uv - 0.5) * s + vec2(0.5, cy) + (uMouse - 0.5) * vec2(-0.06, 0.035) + sway + uPan;   // マウスで大きめに揺れる
 }
 vec3 img(vec2 uv){ return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb; }
 
@@ -154,6 +155,7 @@ void main(){
       const uRes = gl.getUniformLocation(prog, "uRes");
       const uT = gl.getUniformLocation(prog, "uT");
       const uMouse = gl.getUniformLocation(prog, "uMouse");
+      const uPan = gl.getUniformLocation(prog, "uPan");
       const uImgSize = gl.getUniformLocation(prog, "uImgSize");
       const uReady = gl.getUniformLocation(prog, "uReady");
       gl.uniform1i(gl.getUniformLocation(prog, "uImg"), 0);
@@ -179,7 +181,9 @@ void main(){
       };
       heroImg.src = "assets/hero_city.webp";   // Heroはトップページにだけある
 
-      const t0 = performance.now();
+      let clock = 0, lastNow = performance.now();   // 止まっている間は進めない(再開時に景色が飛ばないように)
+      // スマホ: スワイプで景色を動かす量(画像に対する割合)。x=横スワイプ、y=ページのスクロール
+      let panX = 0, panY = 0, tPanX = 0, tPanY = 0;
       let mx = 0.5, my = 0.5, tmx = 0.5, tmy = 0.5;
       let running = false, rafId = null;
 
@@ -196,15 +200,77 @@ void main(){
         mx += (tmx - mx) * 0.05;
         my += (tmy - my) * 0.05;
         gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
-        gl.uniform1f(uT, (now - t0) / 1000);
+        clock += Math.min(Math.max(now - lastNow, 0), 50) / 1000;
+        lastNow = now;
+        panX += (tPanX - panX) * 0.14;
+        panY += (tPanY - panY) * 0.14;
+        gl.uniform1f(uT, clock);
         gl.uniform2f(uMouse, mx, my);
+        gl.uniform2f(uPan, panX, panY);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
       function loop(now) {
-        if (!running) return;
+        rafId = null;
         frame(now);
-        rafId = requestAnimationFrame(loop);
+        // Heroが見えている間はずっと、それより下ではスワイプの動きが落ち着くまで描く
+        const moving = Math.abs(tPanX - panX) + Math.abs(tPanY - panY) > 0.0004;
+        if (running || moving) wake();
+      }
+      function wake() {
+        if (rafId === null && !document.hidden) rafId = requestAnimationFrame(loop);
+      }
+
+      /* スマホの動き:
+         縦スワイプ → ページと同じ向きに、景色もゆっくり上下する(奥にあるので動きは小さい)
+         横スワイプ → 指の向きに街が左右に動き、画像の端で止まる */
+      function setupSwipe() {
+        // 画面に映る範囲(シェーダーの coverUV と同じ計算)から、端が見えない限界を出す
+        const view = () => {
+          const ra = glCanvas.width / glCanvas.height;   // 画像は正方形
+          const sx = 0.88 * Math.min(1, ra), sy = 0.88 * Math.min(1, 1 / ra);
+          return { sx, maxX: Math.max(0, 0.5 - sx / 2 - 0.015), maxY: Math.min(0.19, Math.max(0, 0.65 - sy / 2 - 0.012)) };
+        };
+        const clampX = (x) => { const m = view().maxX; return Math.min(m, Math.max(-m, x)); };
+
+        const onPageScroll = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const p = Math.min(1, Math.max(0, window.scrollY / Math.max(max, 1)));
+          tPanY = -view().maxY * Math.pow(p, 0.6);   // 最初のほうほど大きめに動く
+          wake();
+        };
+        window.addEventListener("scroll", onPageScroll, { passive: true });
+        window.addEventListener("resize", () => { tPanX = clampX(tPanX); onPageScroll(); });
+        onPageScroll();
+
+        let sx0 = 0, sy0 = 0, lastX = 0, lastT = 0, vx = 0, dir = "";
+        window.addEventListener("touchstart", (e) => {
+          // タグの横スライドなど、自分で横に動く部分では反応しない
+          dir = e.touches.length > 1 || e.target.closest?.(".tag-list, dialog, [role='dialog']") ? "off" : "";
+          sx0 = lastX = e.touches[0].clientX;
+          sy0 = e.touches[0].clientY;
+          lastT = e.timeStamp;
+          vx = 0;
+        }, { passive: true });
+        window.addEventListener("touchmove", (e) => {
+          if (dir === "off" || dir === "y") return;
+          const { clientX: x, clientY: y } = e.touches[0];
+          if (!dir) {
+            if (Math.hypot(x - sx0, y - sy0) < 8) return;
+            dir = Math.abs(x - sx0) > Math.abs(y - sy0) ? "x" : "y";
+            if (dir === "y") return;
+          }
+          const move = (-(x - lastX) / window.innerWidth) * view().sx * 0.8;
+          vx = move / Math.max(e.timeStamp - lastT, 8);
+          lastX = x;
+          lastT = e.timeStamp;
+          tPanX = clampX(tPanX + move);
+          wake();
+        }, { passive: true });
+        window.addEventListener("touchend", (e) => {
+          if (dir === "x" && e.timeStamp - lastT < 80) { tPanX = clampX(tPanX + vx * 140); wake(); }   // はらった勢いで少し流れる
+          dir = "off";
+        }, { passive: true });
       }
 
       resize();
@@ -212,11 +278,13 @@ void main(){
       window.addEventListener("resize", () => { resize(); if (!running) frame(performance.now()); });
 
       if (REDUCED) {
-        frame(t0 + 24000); // one static frame
+        clock = 24;
+        frame(performance.now()); // one static frame
       } else {
         hero.addEventListener(
           "pointermove",
           (e) => {
+            if (e.pointerType === "touch") return;   // 指の動きは下のスワイプ処理で扱う
             const r = glCanvas.getBoundingClientRect();
             tmx = (e.clientX - r.left) / r.width;
             tmy = 1 - (e.clientY - r.top) / r.height;
@@ -226,8 +294,7 @@ void main(){
         new IntersectionObserver(
           (entries) => {
             running = entries[0].isIntersecting && !document.hidden;
-            if (running) rafId = requestAnimationFrame(loop);
-            else cancelAnimationFrame(rafId);
+            if (running) wake();
           },
           { threshold: 0.02 }
         ).observe(hero);   // 街は画面に固定。Heroが見えている間だけ動かし、それ以外は最後の1枚のまま止める
@@ -235,8 +302,13 @@ void main(){
           if (document.hidden) {
             running = false;
             cancelAnimationFrame(rafId);
+            rafId = null;
+          } else {
+            running = hero.getBoundingClientRect().bottom > 0;
+            wake();
           }
         });
+        if (!FINE) setupSwipe();
       }
     }
   }
