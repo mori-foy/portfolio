@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>対象が先か、操作が先か — Minami Morikawa</title>
+<meta name="description" content="オブジェクト指向UIとタスク指向UIを、脳活動・操作エラー・使いやすさ・所要時間で比較した研究。日本デザイン学会の英文誌 Journal of the Science of Design に筆頭著者として掲載。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- scroll progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- floating pastel blobs (parallax) -->
+<div class="blobs" aria-hidden="true">
+  <div class="blob blob-a" data-speed="0.15"></div>
+  <div class="blob blob-c" data-speed="0.10"></div>
+</div>
+
+<header class="site-header">
+  <a class="logo" href="../index.html">P<span class="logo-dot">.</span></a>
+  <nav class="nav">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#works">Projects</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <article class="wp">
+
+    <a class="wp-back reveal" href="../index.html#works">← Projects に戻る</a>
+
+    <!-- ▼▼ タイトルまわり ▼▼ -->
+    <header class="wp-head">
+      <p class="wp-meta reveal">Research Paper / 2026</p>
+      <h1 class="wp-title" data-split>対象が先か、操作が先か</h1>
+      <p class="wp-sub reveal delay-1">Object-first or Task-first? ― UIの順序を脳活動で比べた研究</p>
+      <p class="wp-sub-note reveal delay-1">日本デザイン学会の英文誌 <i>Journal of the Science of Design</i> に、筆頭著者の論文が掲載されました。</p>
+      <div class="wp-tags reveal delay-1">
+        <span>UIデザイン</span><span>ユーザー評価</span><span>fNIRS</span><span>筆頭著者</span>
+      </div>
+      <div class="wp-qr reveal delay-1">
+        <a class="wp-qr-play" href="https://doi.org/10.11247/jsd.10.2_2_111" target="_blank" rel="noopener noreferrer">Read Paper ↗</a>
+        <p class="wp-qr-note">DOI: 10.11247/jsd.10.2_2_111</p>
+      </div>
+    </header>
+
+    <!-- ▼▼ メインビジュアル ▼▼ -->
+    <div class="wp-hero wp-hero-photo reveal">
+      <img decoding="async" src="../assets/card_research.webp" alt="論文のグラフィカルアブストラクトと実験の様子" />
+    </div>
+
+    <!-- ▼▼ 研究の問い ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">01</span>Overview — UIの「順序」は使いやすさを変えるか</h2>
+      <p>
+        スマートフォンのUIには、大きく分けて2つの操作順序があります。
+        商品や口座など<strong>対象を先に選んでから操作する</strong>オブジェクト指向UI(OUI)と、
+        「振込」「購入」など<strong>操作を先に選んでから対象を決める</strong>タスク指向UI(TUI)です。
+      </p>
+      <p>
+        どちらが使いやすいかは、一般論では決まりません。
+        そこで、課題の性質とUIの順序の組み合わせによって、脳の負担や使いやすさがどう変わるのかを比べました。
+      </p>
+      <div class="wp-origin-pair">
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">Object-first(OUI)</span>
+          <h4>対象 → 操作</h4>
+          <p>例:「ワイヤレスイヤホンA」を選んでから、購入や比較を選ぶ</p>
+        </div>
+        <em class="wp-origin-arrow" aria-hidden="true">⇄</em>
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">Task-first(TUI)</span>
+          <h4>操作 → 対象</h4>
+          <p>例:「振込」を選んでから、相手や金額を入力する</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▼▼ 論文情報 ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">02</span>Paper Info</h2>
+      <dl class="wp-info">
+        <div><dt>掲載誌</dt><dd><i>Journal of the Science of Design</i>(日本デザイン学会 英文誌)</dd></div>
+        <div><dt>巻号</dt><dd>Vol. 10, No. 2(2026年11月発行)pp. 2_111–2_118</dd></div>
+        <div><dt>種別</dt><dd>Research Report</dd></div>
+        <div><dt>著者</dt><dd>森川実南(筆頭著者)、鈴木ふみ佳、永盛祐介</dd></div>
+        <div><dt>所属</dt><dd>東京都市大学 感性情報デザイン研究室(永盛研究室)</dd></div>
+        <div><dt>DOI</dt><dd><a class="history-link" href="https://doi.org/10.11247/jsd.10.2_2_111" target="_blank" rel="noopener noreferrer">10.11247/jsd.10.2_2_111</a></dd></div>
+      </dl>
+      <p style="margin-top: 20px; font-size: 0.82rem; color: var(--ink-soft);">
+        Morikawa M, Suzuki F, Nagamori Y. An Exploratory Comparison of Object-First and Task-First User Interfaces across Four Smartphone Application–Task Combinations: A Preliminary Multimodal Study Using Wearable fNIRS, Coded Errors, Perceived Ease, and Duration.
+      </p>
+    </section>
+
+    <!-- ▼▼ 実験 ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">03</span>Method — 4つの指標で同時に測る</h2>
+      <p>
+        参加者19名が、「ATMでの振込」と「ショッピング」の2つの課題を、
+        それぞれOUI版とTUI版のアプリで行いました(4つのアプリと課題の組み合わせ)。
+        振込は相手と金額が指示で決まっていて手順が明確な課題、
+        ショッピングはカテゴリと数量だけが決まっていて、候補の中から商品を探す必要がある課題です。
+      </p>
+      <div class="wp-hiw">
+        <div><span class="wp-hiw-label">1</span><span class="wp-hiw-text">脳活動</span><span class="wp-hiw-tail">額に着けた2チャンネルのウェアラブルfNIRSで計測</span></div>
+        <div><span class="wp-hiw-label">2</span><span class="wp-hiw-text">操作エラー</span><span class="wp-hiw-tail">操作の誤りをコード化して集計</span></div>
+        <div><span class="wp-hiw-label">3</span><span class="wp-hiw-text">使いやすさ</span><span class="wp-hiw-tail">アプリごとに、どちらが使いやすいかを選択</span></div>
+        <div><span class="wp-hiw-label">4</span><span class="wp-hiw-text">所要時間</span><span class="wp-hiw-tail">課題を終えるまでの時間</span></div>
+      </div>
+      <div class="wp-gallery wp-gallery-center" style="margin-top: 28px;">
+        <figure class="wp-shot"><img decoding="async" src="../assets/research_experiment.webp" alt="スマートフォンのアプリを操作している実験の様子" loading="lazy" /><figcaption>実験の様子</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ▼▼ 結果 ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">04</span>Result — 課題に合う順序なら、4つの指標がそろって良くなる</h2>
+      <p>
+        課題に合う順序(振込はTUI、ショッピングはOUI)で操作したときは、
+        合わない順序のときに比べて、4つの指標がすべて同じ方向に良くなりました。
+      </p>
+      <div class="wp-kpi-grid">
+        <div class="wp-kpi-card">
+          <span class="wp-kpi-label">額(Fp1)の脳血流変化<br />合わない順序 → 合う順序</span>
+          <p class="wp-kpi-value">0.292<span class="wp-kpi-arrow">→</span><span class="wp-kpi-after">0.175</span></p>
+        </div>
+        <div class="wp-kpi-card">
+          <span class="wp-kpi-label">1回あたりの操作エラー<br />合わない順序 → 合う順序</span>
+          <p class="wp-kpi-value">0.47<span class="wp-kpi-unit">回</span><span class="wp-kpi-arrow">→</span><span class="wp-kpi-after">0.05<span class="wp-kpi-unit">回</span></span></p>
+        </div>
+        <div class="wp-kpi-card">
+          <span class="wp-kpi-label">所要時間<br />合わない順序 → 合う順序</span>
+          <p class="wp-kpi-value">21.2<span class="wp-kpi-unit">秒</span><span class="wp-kpi-arrow">→</span><span class="wp-kpi-after">16.5<span class="wp-kpi-unit">秒</span></span></p>
+        </div>
+        <div class="wp-kpi-card">
+          <span class="wp-kpi-label">「使いやすい」と<br />選ばれた回数</span>
+          <p class="wp-kpi-value">35<span class="wp-kpi-unit"> / 38回</span></p>
+        </div>
+      </div>
+      <figure class="wp-shot wp-shot-logo wp-shot-flush" style="margin-top: 12px;">
+        <img decoding="async" src="../assets/research_abstract.webp" alt="グラフィカルアブストラクト。ATM振込とショッピングの2課題で、OUIとTUIの画面構成と、4つの指標の比較結果を示した図" loading="lazy" />
+        <figcaption>グラフィカルアブストラクト</figcaption>
+      </figure>
+      <p style="margin-top: 20px; font-size: 0.82rem; color: var(--ink-soft);">
+        ※探索的な研究です。今回の実験ではUIの順序と課題の内容が対応しているため、
+        結果はこの組み合わせについてのもので、UIの構造一般についての結論ではありません。
+      </p>
+    </section>
+
+    <!-- ▼▼ デザインへの示唆 ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">05</span>Takeaway — 画面は、ユーザーの考える順番に合わせる</h2>
+      <p>
+        手順が決まっている振込では「何をするか」から、比べて選ぶ買い物では「どれにするか」から始まるUIが、
+        エラーも時間も脳の負担も小さくなりました。
+        UIの良し悪しは画面単体ではなく、<strong>ユーザーが課題をどんな順番で考えるか</strong>との組み合わせで決まる可能性があります。
+      </p>
+      <p class="wp-origin-conclusion">
+        <span>デザインで大切にしていること</span><br />
+        見た目の印象だけでなく、使う人の頭の中の流れまで測って確かめる
+      </p>
+    </section>
+
+    <div class="wp-back-bottom-wrap reveal">
+      <a class="wp-back-bottom" href="../index.html#works">← Projects に戻る</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Minami Morikawa — made with soft colors</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
