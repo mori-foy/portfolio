@@ -224,3 +224,73 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
 }
 .award-badge { background: linear-gradient(120deg, rgba(207, 232, 245, 0.85), rgba(255, 255, 255, 0.95)); }
 .wp-cards3 > div p { color: var(--ink); }
+
+/* ------------------------------------------------------------
+   Projects のカード配置(10枚)
+   PC: Pickup + 2枚 / 3枚 / 4枚 で余りなく並べる
+   ------------------------------------------------------------ */
+@media (min-width: 861px) {
+  .works-grid { grid-template-columns: repeat(12, 1fr); }
+  .works-grid > .work-card { grid-column: span 4; }
+  .works-grid > .work-card-featured { grid-column: span 8; }
+  .works-pair { grid-column: span 4; }
+  .works-grid > .work-card:nth-last-child(-n+4) { grid-column: span 3; }
+}
+/* 説明文の行数が違っても、隣同士の画像の上端をそろえる(button は中身が縦中央に寄るため) */
+.work-card { display: flex; flex-direction: column; justify-content: flex-start; }
+.work-card .work-thumb { width: 100%; }
+/* タブレット・スマホ(2列): 大喜利なう。を横いっぱいにして、残りを2枚ずつに */
+@media (max-width: 860px) {
+  .work-card-wide { grid-column: span 2; }
+  .works-grid { gap: 44px 28px; }
+}
+/* スマホ: 写真の外側の二重線(6px)があるぶん、カード同士の間をしっかり空ける */
+@media (max-width: 520px) {
+  .works-grid { gap: 34px 24px; }
+  .work-thumb { border-radius: 18px; }
+  .work-thumb, .about-photo, .wp-hero, .wp-shot img {
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18), 0 10px 22px rgba(111, 140, 200, 0.18);
+  }
+  .work-card h3 { margin-top: 14px; min-height: 0; font-size: 0.9rem; }
+  .work-card p { margin-top: 4px; min-height: 0; font-size: 0.76rem; }
+  .work-card-featured h3, .work-card-wide h3 { font-size: 1.1rem; }
+  .work-card-featured p, .work-card-wide p { font-size: 0.82rem; }
+  /* バッジは小さくして、作品画像の文字を隠さない */
+  .featured-badge { top: 8px; left: auto; right: 8px; padding: 3px 8px; font-size: 0.56rem; letter-spacing: 0.1em; }
+  .work-card-featured .featured-badge, .work-card-wide .featured-badge { top: 12px; left: 12px; right: auto; padding: 4px 11px; font-size: 0.64rem; }
+}
+
+/* 入力前 → 入力後 の2画面 */
+.wp-beforeafter { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 36px); margin-top: 24px; }
+.wp-beforeafter figure { width: min(210px, 42%); text-align: center; }
+.wp-beforeafter img { width: 100%; height: auto; display: block; }
+.wp-beforeafter figcaption { margin-top: 10px; font-size: 0.78rem; line-height: 1.6; }
+.wp-beforeafter em { font-style: normal; font-weight: 700; font-size: 1.3rem; color: var(--accent-sky); }
+.wp-ui-inline { width: min(220px, 100%); height: auto; display: block; margin-top: 10px; }
+.wp-table small { font-size: 0.82em; font-weight: 400; color: var(--ink-soft); }
+
+/* スマホの点検で見つかったもの */
+.veil { overflow-x: clip; }          /* Hobby の吹き出しで横スクロールが出ないように */
+@media (max-width: 520px) {
+  .nav a { padding: 12px 0; }        /* 指で押しやすい高さに */
+  .hero-kicker { font-size: 0.72rem; }
+  .wp-qr-note { font-size: 0.76rem; }
+  .wp-qr-play { font-size: 0.8rem; padding: 10px 22px; }
+  /* 小さすぎる文字を読める大きさに */
+  .wp-gallery-compact figcaption, .wp-evo .wp-float figcaption { font-size: 0.72rem; line-height: 1.5; }
+  .wp-kpi-value .wp-kpi-arrow { font-size: 0.8rem; }
+  .wp-kpi-unit, .wp-kpi-value .wp-kpi-after .wp-kpi-unit { font-size: 0.8rem; }
+  .wp-rank-bar em { font-size: 0.72rem; }
+  .wp-table small { font-size: 0.72rem; }
+}
+.wp-table td:first-child { white-space: nowrap; }
+.wp-table td:nth-child(3) { color: #3f8fb0; }
+/* 経歴の「2022.12–2023.03」が本文にくっつかないように */
+.history li span { width: 9.4em; }
+@media (max-width: 520px) { .history li span { width: 5.2em; white-space: normal; } }
+/* 進化の3ステップを、スマホでも1行に収める */
+@media (max-width: 520px) {
+  .wp-evo { flex-wrap: nowrap; }
+  .wp-evo .wp-float { width: auto; max-width: 100px; flex: 1 1 0; min-width: 0; }
+}
