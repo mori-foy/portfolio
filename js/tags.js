@@ -22,10 +22,14 @@
       return a;
     });
     // 2段に交互に振り分けて、はみ出た分は横スライドで見せる
+    // lower のタグは必ず下の段の最後に置く
+    const lower = ["ゲーム制作"];
+    const isLower = (a) => lower.includes(a.textContent);
+    const rest = links.filter((a) => !isLower(a));
     const rows = [0, 1].map((r) => {
       const row = document.createElement("div");
       row.className = "tag-row";
-      row.append(...links.filter((_, i) => i % 2 === r));
+      row.append(...rest.filter((_, i) => i % 2 === r), ...(r ? links.filter(isLower) : []));
       return row;
     });
     list.replaceChildren(...rows);
