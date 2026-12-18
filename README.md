@@ -23,6 +23,7 @@
 
 ```
 index.html           トップページ(About / Projects / Contact)
+tags.html            タグ別のプロジェクト一覧(カードの data-tags から自動生成)
 works/               各プロジェクトの詳細ページ
   uchinoko.html        うちの子製作所
   oogirinow.html       大喜利なう。

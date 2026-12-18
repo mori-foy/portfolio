@@ -156,17 +156,9 @@
           <li><button type="button" class="hobby-tag-btn" data-note="3歳からやっています。基本的にどんな坂でも大丈夫です。">スキー</button></li>
         </ul>
 
-        <h3 class="mini-title">Q&amp;A</h3>
-        <div class="about-faq">
-          <details class="about-faq-item">
-            <summary class="about-faq-q">なぜ大学院に進学したの?</summary>
-            <p class="about-faq-a">学部の卒業研究では、NIRSで脳活動を測定し、UIの構造の違いがユーザーの認知的負荷に与える影響を明らかにしました。ただ、手法を示して結果を評価してもらうことはできても、サンプル数や検証の厳密さが不十分で、再現性を持って実用的な形にまで落とし込めなかったという課題が残りました。この課題を克服し、より厳密な検証を重ねて意義のある研究へと発展させるために、UXについてさらに高度な知識を身につけようと大学院へ進学しました。</p>
-          </details>
-          <details class="about-faq-item">
-            <summary class="about-faq-q">これから何をしたい?</summary>
-            <p class="about-faq-a">デザインとエンジニアリングの境目に立てるプロダクトマネージャーになりたいと考えています。課題を素早くプロトタイプにして検証するサイクルを学生時代から繰り返してきました。この経験を活かし、ユーザーの課題を的確に形にしながら、プロダクトと事業の成長を動かせる存在になっていきたいです。</p>
-          </details>
-        </div>
+        <h3 class="mini-title">Tags</h3>
+        <!-- 下の Projects のカードの data-tags から自動で並びます(js/tags.js) -->
+        <nav class="tag-list" id="tagList" aria-label="タグからプロジェクトを探す"></nav>
       </div>
     </div>
   </section>
@@ -200,8 +192,8 @@
         <button type="button" class="work-card reveal delay-1"
           data-title="大喜利なう。" data-meta="iOS App / 2026"
           data-desc="毎晩21時、5分間だけの大喜利SNS。企画・UI/UXデザイン・実装・運営まで個人で行い、App Storeで配信しています。"
-          data-tags="サービス企画,UI/UXデザイン,サービス運営"
           data-url="https://apps.apple.com/jp/app/id6794206117"
+          data-tags="サービス企画,UI/UXデザイン,サービス運営,バイブコーディング"
           data-page="works/oogirinow.html">
           <div class="work-thumb">
             <span class="featured-badge">App</span>
@@ -213,7 +205,7 @@
         <button type="button" class="work-card reveal delay-1"
           data-title="カクミツ" data-meta="Service Planning / 2026"
           data-desc="スマホで荷物量を測り、確定した金額をその場で先払いできる引っ越し見積もりサービスの提案。日立製作所の夏季インターンシップで、3日間で制作しました。"
-          data-tags="サービスデザイン,リサーチ,UI/UXデザイン"
+          data-tags="サービスデザイン,UXリサーチ,UI/UXデザイン,インターンシップ"
           data-page="works/kakumitsu.html">
           <div class="work-thumb"><img decoding="async" src="assets/card_kakumitsu.webp" alt="カクミツのメインビジュアル" loading="lazy" /></div>
           <h3>カクミツ</h3>
@@ -224,6 +216,7 @@
         data-title="チューボーワーカー" data-meta="Business Growth / 2025"
         data-desc="料理人専門のスポット求人マッチングサービスの立ち上げ支援。業務委託として、LP制作からフォーム構築、顧客管理の仕組み化までを担当しました。"
         data-url="https://chuboworker.com"
+        data-tags="業務委託,LP制作,業務自動化,DB設計"
         data-page="works/chuboworker.html">
         <div class="work-thumb"><img decoding="async" src="assets/card_chuboworker.webp" alt="チューボーワーカーのメインビジュアル" loading="lazy" /></div>
         <h3>チューボーワーカー</h3>
@@ -232,8 +225,8 @@
       <button type="button" class="work-card reveal delay-2"
         data-title="川柳なう。" data-meta="Web App / 2026"
         data-desc="即興で句を詠み、友達と共有するSNS。写真ではなく言葉で、今日の気分をひと句に込めて。"
-        data-tags="バイブコーディング,UI/UXデザイン,SNS"
         data-url="https://senryunow.vercel.app"
+        data-tags="バイブコーディング,UI/UXデザイン,SNS"
         data-page="works/senryu.html">
         <div class="work-thumb">
           <span class="featured-badge">Play</span>
@@ -245,7 +238,7 @@
       <button type="button" class="work-card reveal delay-2"
         data-title="Object-first or Task-first?" data-meta="Research Paper / 2026"
         data-desc="オブジェクト指向UIとタスク指向UIを、脳活動・操作エラー・使いやすさ・所要時間で比べた研究。日本デザイン学会の英文誌に筆頭著者として論文が掲載されました。"
-        data-tags="UIデザイン,ユーザー評価,fNIRS"
+        data-tags="UI/UXデザイン,ユーザー評価,fNIRS,筆頭著者"
         data-page="works/research-ui.html">
         <div class="work-thumb">
           <span class="featured-badge">論文</span>
@@ -257,8 +250,8 @@
       <button type="button" class="work-card reveal delay-2"
         data-title="おじブレード" data-meta="Game Planning / 2026"
         data-desc="おじさん同士が肩でぶつかり合う、コマ対戦風の3Dブラウザゲーム。指1本で遊べる操作と、中二病×サラリーマンあるあるの技名演出を企画し、個人で実装しました。"
-        data-tags="ゲーム企画,バイブコーディング,Three.js"
         data-url="https://oji-blade.vercel.app"
+        data-tags="ゲーム企画,バイブコーディング,Three.js,個人開発"
         data-page="works/ojiblade.html">
         <div class="work-thumb">
           <span class="featured-badge">Play</span>
@@ -270,6 +263,7 @@
       <button type="button" class="work-card reveal delay-2"
         data-title="TCU smart" data-meta="Service Planning / 2025"
         data-desc="学食の利用をもっと快適にする混雑解消サービス。混雑状況の可視化と混雑予報、モバイルオーダーで、お昼の行列をなくします。"
+        data-tags="課題発見,UXリサーチ,チームリード"
         data-page="works/tcusmart.html">
         <div class="work-thumb"><img decoding="async" src="assets/card_tcusmart.webp" alt="TCU smartのメインビジュアル" loading="lazy" /></div>
         <h3>TCU smart</h3>
@@ -278,6 +272,7 @@
       <button type="button" class="work-card reveal delay-2"
         data-title="テクルン" data-meta="Service Planning / 2024.12"
         data-desc="親子で持続可能な散歩促進サービス。子どもと一緒に、楽しく歩きたくなる体験を企画しました。"
+        data-tags="UI/UXデザイン,プロダクトデザイン"
         data-page="works/tekurun.html">
         <div class="work-thumb"><img decoding="async" src="assets/card_tekurun.webp" alt="テクルンのメインビジュアル" loading="lazy" /></div>
         <h3>テクルン</h3>
@@ -286,6 +281,7 @@
       <button type="button" class="work-card reveal"
         data-title="ゲームで企業文化を可視化" data-meta="Event Planning / 2024"
         data-desc="新卒採用に悩む企業のオープンカンパニーを企画・運営。ゲームを通して企業文化を可視化する体験をつくりました。"
+        data-tags="企画,UXリサーチ,司会・進行,ブランディングデザイン"
         data-page="works/wordwolf.html">
         <div class="work-thumb"><img decoding="async" src="assets/card_branding.webp" alt="ゲームで企業文化を可視化のメインビジュアル" loading="lazy" /></div>
         <h3>ゲームで企業文化を可視化</h3>
@@ -294,8 +290,8 @@
       <button type="button" class="work-card reveal delay-1"
         data-title="ゴールを目指せ!" data-meta="Game Programming / 2023"
         data-desc="AIを使わず、コードを1から書いた迷路ゲーム。キーボード操作で全3ステージのゴールを目指します。"
-        data-tags="プログラミング,ゲーム制作,AI不使用"
         data-url="https://game-meiro.vercel.app"
+        data-tags="プログラミング,ゲーム制作,AI不使用"
         data-page="works/maze.html">
         <div class="work-thumb">
           <span class="featured-badge">Play</span>
@@ -323,9 +319,28 @@
   </div>
 
   <!-- ============ CONTACT ============ -->
-  <section class="section" id="contact">
+  <!-- ============ Q&A ============ -->
+  <section class="section" id="qa">
     <div class="section-head reveal">
       <span class="section-num">03</span>
+      <h2 class="section-title" data-split>Q&amp;A</h2>
+    </div>
+
+    <div class="about-faq reveal delay-1">
+      <details class="about-faq-item">
+        <summary class="about-faq-q">なぜ大学院に進学したの?</summary>
+        <p class="about-faq-a">学部の卒業研究では、NIRSで脳活動を測定し、UIの構造の違いがユーザーの認知的負荷に与える影響を明らかにしました。ただ、手法を示して結果を評価してもらうことはできても、サンプル数や検証の厳密さが不十分で、再現性を持って実用的な形にまで落とし込めなかったという課題が残りました。この課題を克服し、より厳密な検証を重ねて意義のある研究へと発展させるために、UXについてさらに高度な知識を身につけようと大学院へ進学しました。</p>
+      </details>
+      <details class="about-faq-item">
+        <summary class="about-faq-q">これから何をしたい?</summary>
+        <p class="about-faq-a">デザインとエンジニアリングの境目に立てるプロダクトマネージャーになりたいと考えています。課題を素早くプロトタイプにして検証するサイクルを学生時代から繰り返してきました。この経験を活かし、ユーザーの課題を的確に形にしながら、プロダクトと事業の成長を動かせる存在になっていきたいです。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-head reveal">
+      <span class="section-num">04</span>
       <h2 class="section-title" data-split>CONTACT</h2>
     </div>
 
@@ -358,5 +373,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/tags.js"></script>
 </body>
 </html>
