@@ -226,12 +226,11 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.8); }
 .wp-cards3 > div p { color: var(--ink); }
 
 /* ------------------------------------------------------------
-   Projects のカード配置(11枚)
-   PC: Pickup + 2枚 / 4枚 / 4枚 で余りなく並べる
+   Projects のカード配置
+   PC: 最初の5つは Pickup + 2枚 / 2枚、ボタンで開く6つは 3枚 / 3枚(このファイルの末尾)
    ------------------------------------------------------------ */
 @media (min-width: 861px) {
   .works-grid { grid-template-columns: repeat(12, 1fr); }
-  .works-grid > .work-card { grid-column: span 3; }
   .works-grid > .work-card-featured { grid-column: span 8; }
   .works-pair { grid-column: span 4; }
 }
@@ -399,3 +398,22 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .wp-term-fig figcaption { margin-top: 8px; font-size: 0.74rem; line-height: 1.6; color: var(--ink-soft); }
 .wp-term-fig figcaption a { color: #3f8fb0; text-decoration: underline; }
 @media (max-width: 640px) { .wp-term-fig { float: none; width: 100%; margin: 0 0 18px; } }
+
+/* Projects: 最初は5つだけ見せて、残りは「All Projects」ボタンで開く */
+.works-more[hidden] { display: none; }
+.works-more { margin-top: 44px; scroll-margin-top: 96px; }
+@media (max-width: 520px) { .works-more { margin-top: 34px; } }
+@media (min-width: 861px) {
+  .works-grid:not(.works-more) > .work-card:not(.work-card-featured) { grid-column: span 6; }
+  .works-more > .work-card { grid-column: span 4; }
+}
+.works-all { margin-top: 44px; text-align: center; }
+.works-all-btn {
+  display: inline-flex; align-items: center; gap: 12px; padding: 14px 34px; border-radius: 999px; cursor: pointer;
+  font-family: "Space Mono", monospace; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.06em; color: #2f7699;
+  background: rgba(255, 255, 255, 0.9); border: 1.5px solid rgba(63, 143, 176, 0.55); box-shadow: 0 8px 22px rgba(90, 170, 205, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.works-all-btn:hover, .works-all-btn:focus-visible { transform: translateY(-2px); background: #fff; box-shadow: 0 12px 26px rgba(90, 170, 205, 0.28); }
+.works-all-btn i { width: 8px; height: 8px; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(45deg); transition: transform 0.25s ease; }
+.works-all-btn[aria-expanded="true"] i { transform: translateY(2px) rotate(225deg); }

@@ -503,6 +503,30 @@ void main(){
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ---------- projects: 残りの作品を開く / 閉じる ---------- */
+  const worksAll = document.getElementById("worksAll");
+  const worksMore = document.getElementById("worksMore");
+  if (worksAll && worksMore) {
+    const setOpen = (open) => {
+      worksMore.hidden = !open;
+      worksAll.setAttribute("aria-expanded", String(open));
+      worksAll.querySelector("span").textContent = open ? "Close" : "All Projects";
+      // 作品ページから戻ったときも開いたままにする
+      try { sessionStorage.setItem("worksOpen", open ? "1" : ""); } catch (e) { /* 保存できなくても動く */ }
+      onScroll();
+    };
+    let wasOpen = "";
+    try { wasOpen = sessionStorage.getItem("worksOpen"); } catch (e) { /* 同上 */ }
+    if (wasOpen) setOpen(true);
+    worksAll.addEventListener("click", () => {
+      const open = worksMore.hidden;
+      const before = worksAll.getBoundingClientRect().top;
+      setOpen(open);
+      // 閉じたときは、ボタンが画面の同じ位置に残るようにする
+      if (!open) window.scrollBy({ top: worksAll.getBoundingClientRect().top - before, behavior: "instant" });
+    });
+  }
+
   /* ---------- marquee: pixel-exact loop distance (avoids drift/jump) ---------- */
   const marqueeTrack = document.querySelector(".marquee-track");
   if (marqueeTrack) {
