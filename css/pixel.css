@@ -496,11 +496,12 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .runner-now { display: none; }
 .is-loading .runner-now, .is-morphing .runner-now {
   display: block; position: absolute; z-index: 2; pointer-events: none; image-rendering: pixelated;
-  width: calc(var(--rw) * 1.25); height: auto;
-  right: calc(clamp(20px, 8vw, 90px) - var(--rw) * 0.125);
-  bottom: calc(100% - var(--rw) * 0.104);   /* GIF の足の下の余白ぶん下げる */
+  width: calc(var(--rw) * 1.6); height: auto;
+  right: calc(clamp(20px, 8vw, 90px) - var(--rw) * 0.3);
+  bottom: calc(100% - var(--rw) * 0.133);   /* GIF の足の下の余白ぶん下げる */
   clip-path: inset(0 0 100% 0); transition: clip-path 0.7s steps(12);
 }
 .is-loading .runner-now { clip-path: inset(0); }
-.marquee-runner { clip-path: inset(0); transition: clip-path 0.7s steps(12); }
-.is-loading .marquee-runner { clip-path: inset(100% 0 0 0); }
+/* 2人の大きさが違うので、切れ目の高さが毎コマ同じになる範囲(113.3% → -46.7%)で動かす */
+.marquee-runner { clip-path: inset(-46.7% 0 0 0); transition: clip-path 0.7s steps(12); }
+.is-loading .marquee-runner { clip-path: inset(113.3% 0 0 0); }
