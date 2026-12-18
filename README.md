@@ -1,44 +1,52 @@
 # Portfolio
 
-グラフィックデザイナー/UIデザイナーのポートフォリオサイト。白ベース×パステルカラーを基調に、GLSLを使ったジェネラティブアート表現を取り入れています。
+森川実南のポートフォリオサイトです。企画・UXリサーチ・プロトタイピングの制作事例をまとめています。
+
+**サイトを見る → https://morifoy.com**
+
+## デザイン
+
+白と水色を基調に、未来の街の風景とドット表現を組み合わせています。
+
+- **街の背景** — 街の画像をWebGL(GLSL)で描画。ディザ・光のにじみ・色ズレをかけて、ドット絵のような質感にしています。背景は画面に固定され、その上をコンテンツがスクロールします
+- **降ってくるドット** — 空から一粒ずつ、色のついたドットが落ちてきます
+- **見出しと線** — 見出しはほんのり発光、進捗バーや区切り線は点線にして、ドット表現とそろえています
+- **写真・作品画像は加工なし** — 成果物の見え方が変わらないよう、ドット表現はかけていません
 
 ## 構成
 
-サイトは3セクション構成です。
-
-- **01 About** — プロフィール、スキル
-- **02 Projects** — 制作事例一覧(Pickup 1件 + 通常カード)。ほとんどのカードは専用の詳細ページへ遷移するが、`data-page` を持たないカード(このサイト自体を紹介するカードなど)はモーダル表示で `data-url` 先(GitHubリポジトリなど)へリンクする
-- **03 Contact** — SNSリンク
-
-## Hero の特徴
-
-- WebGL(GLSLドメインワープFBM)による液体パステル背景。マウスで歪む
-- ガラス質感のショートカットカード3枚(3D傾き・視差・光沢追従)
-- 左下のコピー(行マスクリビール)
-- 東京時間ライブ時計
-- カスタムカーソル(ドット+追従リング、サイト全体)
+- **01 About** — プロフィール、スキル、経歴、Q&A
+- **02 Projects** — 制作事例(カードから各作品の詳細ページへ)
+- **03 Contact** — メール、SNSリンク
 
 ## ファイル構成
 
 ```
-index.html          トップページ(About / Projects / Contact)
+index.html           トップページ(About / Projects / Contact)
 works/               各プロジェクトの詳細ページ
   uchinoko.html        うちの子製作所
+  chuboworker.html     チューボーワーカー
   senryu.html          川柳なう。
-  ojiblade.html        おじブレード
   research-ui.html     Object-first or Task-first?(論文: Journal of the Science of Design)
+  ojiblade.html        おじブレード
   tcusmart.html        TCU smart
   tekurun.html         テクルン
   wordwolf.html        ゲームで企業文化を可視化
   maze.html            ゴールを目指せ!
 css/style.css        全ページ共通スタイル
-js/main.js           WebGL/スクロール演出/インタラクション実装
-assets/               画像素材
+css/pixel.css        ドット表現(style.css に重ねるレイヤー)
+js/main.js           WebGL背景、スクロール演出、インタラクション
+assets/              画像・動画素材
 ```
 
-作品詳細ページは共通のテンプレート構造(wp-head / wp-hero-photo / wp-section など)を使って追加できます。既存ページ(`works/senryu.html` など)を複製して差し替えるのが早道です。
+## 使用技術
 
+HTML / CSS / JavaScript / WebGL(GLSL)。フレームワークやビルドツールは使っていません。
 
 ## ローカルでの確認
 
-`index.html` をブラウザで開くだけで動作します(ビルド不要の静的サイト)。
+ビルドは不要です。フォルダ内で簡易サーバーを起動し、ブラウザで http://localhost:8000 を開きます。
+
+```
+python -m http.server 8000
+```
