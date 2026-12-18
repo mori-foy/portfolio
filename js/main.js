@@ -68,27 +68,27 @@ vec3 dotColor(float r){
   return vec3(0.722, 0.643, 0.906);               // lavender(ピンクは使わない)
 }
 
+// 2枚の画像は、中央のタワーと地平線が同じ位置に重なるようにそろえ、タワーを画面の左右中央に置く
+const vec2 TOWER0 = vec2(0.4700, 0.5586);   // 東京タワー
+const vec2 TOWER1 = vec2(0.5205, 0.5146);   // 未来の街の塔
 // 画像を画面いっぱいに(はみ出す分は切る)。マウスでわずかに視差
 vec2 coverUV(vec2 uv){
   float ra = uRes.x / uRes.y, ri = uImgSize.x / uImgSize.y;
   vec2 s = ra > ri ? vec2(1.0, ri / ra) : vec2(ra / ri, 1.0);
-  s *= 0.88;                                   // 揺れても端が見えないよう少し拡大
+  s *= 0.87;                                   // 揺れても端が見えないよう少し拡大
   // 空を多く見せる: 画像を下にずらす。上にはみ出した分は画像の一番上の空の色が続く
   float cy = 0.65;
-  vec2 sway = vec2(sin(uT * 0.13), cos(uT * 0.09)) * vec2(0.012, 0.008);   // 何もしなくてもゆっくり漂う
-  return (uv - 0.5) * s + vec2(0.5, cy) + (uMouse - 0.5) * vec2(-0.06, 0.035) + sway + uPan;   // マウスで大きめに揺れる
+  vec2 sway = vec2(sin(uT * 0.13), cos(uT * 0.09)) * vec2(0.004 * min(1.0, ra), 0.010);   // 何もしなくてもゆっくり漂う(タワーが中央から離れないよう横は小さく)
+  return (uv - 0.5) * s + vec2(TOWER1.x, cy) + (uMouse - 0.5) * vec2(-0.06, 0.035) + sway + uPan;   // マウスで大きめに揺れる
 }
 float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
-// 2枚の画像は、中央のタワーと地平線が同じ位置に重なるようにそろえる
-const vec2 TOWER0 = vec2(0.4700, 0.5586);   // 東京タワー
-const vec2 TOWER1 = vec2(0.5205, 0.5146);   // 未来の街の塔
 float gM = 1.0;                             // このドットがどちらの街か
 vec3 img(vec2 uv){
   if(uMix >= 1.0) return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb;
   vec2 d = uv - TOWER1;
   // 東京はできるだけ引きで見せる(画像の端が見えないぎりぎりまで。縦長の画面ほど引ける)
-  float wide = min(1.6, 0.47 / (0.0625 + 0.44 * min(1.0, uRes.x / uRes.y)));
+  float wide = min(1.6, 0.47 / (0.042 + 0.435 * min(1.0, uRes.x / uRes.y)));
   vec2 ta = TOWER0 + d * wide;
   vec3 a = texture2D(uImg0, clamp(ta, 0.001, 0.999)).rgb;
   // 画像より上は一番上の空の色を続ける。縦すじが出ないよう、横方向だけならす
@@ -116,7 +116,7 @@ void main(){
     vec2 px = 1.0 / uRes;
     if(uMix < 1.0){
       // タワーから外へ、粗いドットの粒で東京が未来の街に置き換わる(一度変わった粒は戻らないのでちらつかない)
-      vec2 fromTower = (tuv - TOWER1) / 0.88 * max(vec2(asp, 1.0), vec2(1.0, 1.0 / asp));
+      vec2 fromTower = (tuv - TOWER1) / 0.87 * max(vec2(asp, 1.0), vec2(1.0, 1.0 / asp));
       float dist = length(fromTower) / length(vec2(asp, 1.0)) * min(1.0, asp);
       vec2 cell = floor(fc / 3.0);
       float th = 0.04 + 0.92 * mix(h21(cell), bayer4(cell), 0.35);
@@ -330,8 +330,8 @@ void main(){
         // 画面に映る範囲(シェーダーの coverUV と同じ計算)から、端が見えない限界を出す
         const view = () => {
           const ra = glCanvas.width / glCanvas.height;   // 画像は正方形
-          const sx = 0.88 * Math.min(1, ra), sy = 0.88 * Math.min(1, 1 / ra);
-          return { sx, maxX: Math.max(0, 0.5 - sx / 2 - 0.015), maxY: Math.min(0.19, Math.max(0, 0.65 - sy / 2 - 0.012)) };
+          const sx = 0.87 * Math.min(1, ra), sy = 0.87 * Math.min(1, 1 / ra);
+          return { sx, maxX: Math.max(0, 0.4795 - sx / 2 - 0.015), maxY: Math.min(0.19, Math.max(0, 0.65 - sy / 2 - 0.012)) };
         };
         const clampX = (x) => { const m = view().maxX; return Math.min(m, Math.max(-m, x)); };
 
