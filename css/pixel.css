@@ -446,3 +446,7 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
   .wp-qr { position: static; flex-direction: row; flex-wrap: wrap; margin-top: 18px; }
   .wp-qr-note { max-width: none; width: 100%; text-align: left; }
 }
+
+/* 手書き文字の動画は上下に大きな余白が焼き込まれているので、文字のある高さだけを見せる */
+.about-policy-img { aspect-ratio: 898 / 200; object-fit: cover; object-position: 50% 46%; margin-top: 40px; }
+@media (max-width: 860px) { .about-policy-img { margin-top: 22px; } }
