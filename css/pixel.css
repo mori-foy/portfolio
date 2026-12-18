@@ -353,7 +353,10 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.8); }
 .tag-row { display: flex; gap: 8px; width: max-content; padding-right: 8px; }
 .tag-row .tag-btn { flex: none; white-space: nowrap; }
 @media (hover: none) { .tag-list { scrollbar-width: none; } .tag-list::-webkit-scrollbar { display: none; } }
-/* タグの下と Projects の間を詰める */
+/* Projects の見出しのすぐ下に置くタグ */
+#works .section-head { margin-bottom: 26px; }
+.works-tags { min-width: 0; margin-bottom: clamp(28px, 4vw, 40px); }
+/* About と Projects の間を詰める */
 #about { padding-bottom: clamp(24px, 4vh, 40px); }
 #works { padding-top: clamp(48px, 7vh, 72px); }
 .tag-btn {

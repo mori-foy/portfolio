@@ -155,10 +155,6 @@
           <li><button type="button" class="hobby-tag-btn" data-note="アイデアをすぐに形にできるところが好きです。" data-note-tools="claude,codex">バイブコーディング</button></li>
           <li><button type="button" class="hobby-tag-btn" data-note="3歳からやっています。基本的にどんな坂でも大丈夫です。">スキー</button></li>
         </ul>
-
-        <h3 class="mini-title">Tags</h3>
-        <!-- 下の Projects のカードの data-tags から自動で並びます(js/tags.js) -->
-        <nav class="tag-list" id="tagList" aria-label="タグからプロジェクトを探す"></nav>
       </div>
     </div>
   </section>
@@ -168,6 +164,12 @@
     <div class="section-head reveal">
       <span class="section-num">02</span>
       <h2 class="section-title" data-split>PROJECTS</h2>
+    </div>
+
+    <div class="works-tags reveal">
+      <h3 class="mini-title">Tags</h3>
+      <!-- 下のカードの data-tags から自動で並びます(js/tags.js) -->
+      <nav class="tag-list" id="tagList" aria-label="タグからプロジェクトを探す"></nav>
     </div>
 
     <!-- ▼▼ 作品を追加するときはこの .work-card を複製して、
