@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PORTFOLIO — Minami Morikawa</title>
 <meta name="description" content="Minami Morikawaのポートフォリオサイト。企画・UXリサーチ・プロトタイピングの実績をまとめています。" />
+<!-- ローディング画面を出すか決める(作品ページから戻ったとき・#about などで開いたとき・動きを減らす設定のときは出さない) -->
+<script>
+(() => {
+  const nav = performance.getEntriesByType("navigation")[0];
+  const type = nav ? nav.type : "navigate";
+  const inside = type === "navigate" && document.referrer.startsWith(location.origin + "/");
+  if (location.hash.length > 1 || type === "back_forward" || inside || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.documentElement;
+  root.classList.add("is-loading");
+  const pre = document.createElement("link");
+  pre.rel = "preload"; pre.as = "image"; pre.href = "assets/loading_tokyo.webp";
+  document.head.append(pre);
+  setTimeout(() => { if (!window.introStarted) root.classList.remove("is-loading"); }, 8000);   // スクリプトが動かなかったときの保険
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Michroma&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
@@ -43,6 +58,11 @@
     <canvas id="heroGL" class="hero-gl" aria-hidden="true"></canvas>
 
     <div class="hero-copy">
+      <!-- ローディング表示(背景の東京の街は heroGL に描く) -->
+      <div class="loader" aria-hidden="true">
+        <p>Loading <span id="loaderNum">000</span>%</p>
+        <i><b id="loaderBar"></b></i>
+      </div>
       <p class="hero-kicker">
         <span class="line" style="--d: 0s"><span class="line-inner">Portfolio — 2026</span></span>
       </p>

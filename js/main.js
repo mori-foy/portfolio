@@ -17,6 +17,18 @@
      pointer warps the flow locally.
      ========================================================== */
 
+  // ローディング画面(index.html の <head> で出すかどうかを決めている)
+  const root = document.documentElement;
+  const introOn = root.classList.contains("is-loading");
+  let siteShown = false;
+  function showSite() {
+    if (siteShown) return;
+    siteShown = true;
+    root.classList.remove("is-loading");
+    history.scrollRestoration = "auto";
+    setTimeout(() => document.body.classList.add("hero-in"), 80);
+  }
+
   const glCanvas = document.getElementById("heroGL");
   const hero = document.querySelector(".hero");
 
@@ -36,6 +48,9 @@ uniform vec2 uPan;
 uniform sampler2D uImg;
 uniform vec2 uImgSize;
 uniform float uReady;
+uniform sampler2D uImg0;   // ローディング画面の東京
+uniform float uMix;        // 0=東京 → 1=未来の街
+uniform vec2 uZoom;        // 寄り具合(x=東京, y=未来の街)
 
 float bayer4(vec2 f){
   vec2 c = mod(floor(f), 4.0);
@@ -64,9 +79,19 @@ vec2 coverUV(vec2 uv){
   vec2 sway = vec2(sin(uT * 0.13), cos(uT * 0.09)) * vec2(0.012, 0.008);   // 何もしなくてもゆっくり漂う
   return (uv - 0.5) * s + vec2(0.5, cy) + (uMouse - 0.5) * vec2(-0.06, 0.035) + sway + uPan;   // マウスで大きめに揺れる
 }
-vec3 img(vec2 uv){ return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb; }
-
 float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+
+// 2枚の画像は、中央のタワーと地平線が同じ位置に重なるようにそろえる
+const vec2 TOWER0 = vec2(0.4700, 0.5586);   // 東京タワー
+const vec2 TOWER1 = vec2(0.5205, 0.5146);   // 未来の街の塔
+float gM = 1.0;                             // このドットがどちらの街か
+vec3 img(vec2 uv){
+  if(uMix >= 1.0) return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb;
+  vec2 d = uv - TOWER1;
+  vec3 a = texture2D(uImg0, clamp(TOWER0 + d * uZoom.x, 0.001, 0.999)).rgb;
+  vec3 b = texture2D(uImg, clamp(TOWER1 + d * uZoom.y, 0.001, 0.999)).rgb;
+  return mix(a, b, gM);
+}
 
 void main(){
   vec2 fc = gl_FragCoord.xy;
@@ -79,6 +104,14 @@ void main(){
     // 背景画像を、参考画像のような「ドットのディザ + にじみ + 色ズレ」で描く
     vec2 tuv = coverUV(uv);
     vec2 px = 1.0 / uRes;
+    if(uMix < 1.0){
+      // タワーから外へ、粗いドットの粒で東京が未来の街に置き換わる(一度変わった粒は戻らないのでちらつかない)
+      vec2 fromTower = (tuv - TOWER1) / 0.88 * max(vec2(asp, 1.0), vec2(1.0, 1.0 / asp));
+      float dist = length(fromTower) / length(vec2(asp, 1.0)) * min(1.0, asp);
+      vec2 cell = floor(fc / 3.0);
+      float th = 0.04 + 0.92 * mix(h21(cell), bayer4(cell), 0.35);
+      gM = step(th, (uMix * 1.5 - dist) / 0.42);
+    }
     float ca = 0.6 * px.x;                                   // 左右の色ズレ
     col = vec3(img(tuv + vec2(ca, 0.0)).r, img(tuv).g, img(tuv - vec2(ca, 0.0)).b);
     // 光のにじみ: 周りの明るいところをぼんやり足す
@@ -160,26 +193,89 @@ void main(){
       const uReady = gl.getUniformLocation(prog, "uReady");
       gl.uniform1i(gl.getUniformLocation(prog, "uImg"), 0);
       gl.uniform1f(uReady, 0);
+      const uMix = gl.getUniformLocation(prog, "uMix");
+      const uZoom = gl.getUniformLocation(prog, "uZoom");
+      gl.uniform1i(gl.getUniformLocation(prog, "uImg0"), 1);
+      gl.uniform1f(uMix, introOn ? 0 : 1);
+      gl.uniform2f(uZoom, 1, 1);
 
       // 背景画像を読み込んでテクスチャにする
-      const heroImg = new Image();
-      heroImg.decoding = "async";
-      heroImg.onload = () => {
+      const loaded = { tokyo: false, city: false, fonts: false };
+      const toTexture = (image, unit) => {
         const tex = gl.createTexture();
-        gl.activeTexture(gl.TEXTURE0);
+        gl.activeTexture(gl.TEXTURE0 + unit);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, heroImg);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
         gl.generateMipmap(gl.TEXTURE_2D);   // 縮小時のギザギザ(モアレ)を防ぐ。画像は1024x1024
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.uniform2f(uImgSize, heroImg.naturalWidth, heroImg.naturalHeight);
-        gl.uniform1f(uReady, 1);
+        gl.uniform2f(uImgSize, image.naturalWidth, image.naturalHeight);   // 2枚とも正方形
+      };
+      const heroImg = new Image();
+      heroImg.decoding = "async";
+      heroImg.onload = () => {
+        toTexture(heroImg, 0);
+        loaded.city = true;
+        if (!intro || intro.noTokyo) gl.uniform1f(uReady, 1);
         if (!running) frame(performance.now());
       };
       heroImg.src = "assets/hero_city.webp";   // Heroはトップページにだけある
+
+      /* ---------- ローディング画面 → Hero ----------
+         1. 今の東京の街を、Heroと同じドットの表現で見せる(数字は実際の読み込み具合)
+         2. 読み込みが済んだら、タワーへ寄りながらドット単位で未来の街に置き換わる
+         3. 途中から名前とメニューが現れて、そのまま Hero になる */
+      const MIN_SHOW = 2000, MAX_WAIT = 7000, MORPH = 2400;
+      let intro = introOn ? { start: performance.now(), shown: 0, morph: 0, noTokyo: false } : null;
+      if (intro) {
+        window.introStarted = true;
+        const tokyo = new Image();
+        tokyo.onload = () => {
+          toTexture(tokyo, 1);
+          loaded.tokyo = true;
+          if (intro) { intro.start = performance.now(); gl.uniform1f(uReady, 1); }
+        };
+        tokyo.onerror = () => { if (intro) { intro.noTokyo = loaded.tokyo = true; gl.uniform1f(uMix, 1); if (loaded.city) gl.uniform1f(uReady, 1); } };
+        tokyo.src = "assets/loading_tokyo.webp";
+        document.fonts.ready.then(() => { loaded.fonts = true; });
+        // 読み込み中はスクロールさせない
+        const hold = (e) => { if (root.classList.contains("is-loading")) e.preventDefault(); };
+        window.addEventListener("wheel", hold, { passive: false });
+        window.addEventListener("touchmove", hold, { passive: false });
+        intro.release = () => { window.removeEventListener("wheel", hold); window.removeEventListener("touchmove", hold); };
+        history.scrollRestoration = "manual";
+        window.scrollTo(0, 0);
+        // 万一描画が進まなくても、必ずサイトを表示する
+        setTimeout(showSite, MAX_WAIT + MORPH + 1500);
+      }
+      const loaderNum = document.getElementById("loaderNum");
+      const loaderBar = document.getElementById("loaderBar");
+
+      function stepIntro(now) {
+        const t = now - intro.start;
+        if (!intro.morph) {
+          const real = loaded.tokyo * 0.25 + loaded.city * 0.5 + loaded.fonts * 0.25;
+          const goal = Math.min(real, Math.max(t, 0) / MIN_SHOW);
+          intro.shown = Math.max(intro.shown, Math.min(goal, intro.shown + 0.03));   // 数字は飛ばさず、戻さない
+          loaderNum.textContent = String(Math.round(intro.shown * 100)).padStart(3, "0");
+          loaderBar.style.transform = `scaleX(${intro.shown})`;
+          gl.uniform2f(uZoom, 0.94 - 0.08 * Math.min(t / MIN_SHOW, 1), 1);
+          if (intro.shown >= 0.995) { intro.morph = now; root.classList.add("is-morphing"); }
+          else if (t > MAX_WAIT) showSite();   // 回線がとても遅いときは先に文字を出し、街は読み込めしだい切り替える
+          return;
+        }
+        const p = Math.min((now - intro.morph) / MORPH, 1);
+        const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        if (!intro.noTokyo) {
+          gl.uniform1f(uMix, p >= 1 ? 1 : e * 0.999);
+          gl.uniform2f(uZoom, 0.86 - 0.30 * e, 1.07 - 0.07 * e);   // 東京へ寄っていき、その先に未来の街が現れる
+        }
+        if (p > 0.5) showSite();
+        if (p >= 1) { intro.release(); intro = null; }
+      }
 
       let clock = 0, lastNow = performance.now();   // 止まっている間は進めない(再開時に景色が飛ばないように)
       // スマホ: スワイプで景色を動かす量(画像に対する割合)。x=横スワイプ、y=ページのスクロール
@@ -212,10 +308,11 @@ void main(){
 
       function loop(now) {
         rafId = null;
+        if (intro) stepIntro(now);
         frame(now);
         // Heroが見えている間はずっと、それより下ではスワイプの動きが落ち着くまで描く
         const moving = Math.abs(tPanX - panX) + Math.abs(tPanY - panY) > 0.0004;
-        if (running || moving) wake();
+        if (running || moving || intro) wake();
       }
       function wake() {
         if (rafId === null && !document.hidden) rafId = requestAnimationFrame(loop);
@@ -315,9 +412,7 @@ void main(){
 
 
   /* ---------- masked line reveal ---------- */
-  requestAnimationFrame(() => {
-    setTimeout(() => document.body.classList.add("hero-in"), 80);
-  });
+  if (!window.introStarted) showSite();   // ローディング画面があるときは、街が切り替わる途中で出す
 
 
   /* ==========================================================
