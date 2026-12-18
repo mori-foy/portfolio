@@ -488,5 +488,19 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .loader i { display: block; height: 2px; background: rgba(255, 255, 255, 0.35); }
 .loader b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
 .is-morphing .loader { opacity: 0; }
-.site-header, .scroll-hint, .marquee-wrap, .veil, .site-footer { transition: opacity 0.9s ease; }
-.is-loading .site-header, .is-loading .scroll-hint, .is-loading .marquee-wrap, .is-loading .veil, .is-loading .site-footer, .is-loading .progress-bar { opacity: 0; pointer-events: none; }
+.site-header, .scroll-hint, .marquee, .veil, .site-footer { transition: opacity 0.9s ease; }
+.is-loading .site-header, .is-loading .scroll-hint, .is-loading .marquee, .is-loading .veil, .is-loading .site-footer, .is-loading .progress-bar { opacity: 0; pointer-events: none; }
+
+/* ローディング中だけ走る「今の自分」。Hero の子と足元・中心をそろえ、足元から上へ段階的に入れ替わる */
+.marquee-wrap { --rw: clamp(92px, 12vw, 156px); }
+.runner-now { display: none; }
+.is-loading .runner-now, .is-morphing .runner-now {
+  display: block; position: absolute; z-index: 2; pointer-events: none; image-rendering: pixelated;
+  width: calc(var(--rw) * 1.25); height: auto;
+  right: calc(clamp(20px, 8vw, 90px) - var(--rw) * 0.125);
+  bottom: calc(100% - var(--rw) * 0.104);   /* GIF の足の下の余白ぶん下げる */
+  clip-path: inset(0 0 100% 0); transition: clip-path 0.7s steps(12);
+}
+.is-loading .runner-now { clip-path: inset(0); }
+.marquee-runner { clip-path: inset(0); transition: clip-path 0.7s steps(12); }
+.is-loading .marquee-runner { clip-path: inset(100% 0 0 0); }

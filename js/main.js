@@ -280,7 +280,7 @@ void main(){
         const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         if (!intro.noTokyo) gl.uniform1f(uMix, p >= 1 ? 1 : e * 0.999);
         if (p > 0.5) showSite();
-        if (p >= 1) { intro.release(); intro = null; }
+        if (p >= 1) { intro.release(); intro = null; root.classList.remove("is-morphing"); }
       }
 
       let clock = 0, lastNow = performance.now();   // 止まっている間は進めない(再開時に景色が飛ばないように)
