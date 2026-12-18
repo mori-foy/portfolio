@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>おじブレード — Minami Morikawa</title>
+<meta name="description" content="おじさん同士が肩でぶつかり合う、コマ対戦風の3Dブラウザゲーム。企画から実装まで個人で制作。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- scroll progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- floating pastel blobs (parallax) -->
+<div class="blobs" aria-hidden="true">
+  <div class="blob blob-a" data-speed="0.15"></div>
+  <div class="blob blob-c" data-speed="0.10"></div>
+</div>
+
+<header class="site-header">
+  <a class="logo" href="../index.html">P<span class="logo-dot">.</span></a>
+  <nav class="nav">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#works">Projects</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <article class="wp">
+
+    <a class="wp-back reveal" href="../index.html#works">← Projects に戻る</a>
+
+    <!-- ▼▼ タイトルまわり ▼▼ -->
+    <header class="wp-head">
+      <p class="wp-meta reveal">Game Planning / 2026</p>
+      <h1 class="wp-title" data-split>おじブレード</h1>
+      <p class="wp-sub reveal delay-1">おじさん同士が肩でぶつかり合う、コマ対戦風の3Dブラウザゲーム</p>
+      <div class="wp-tags reveal delay-1">
+        <span>ゲーム企画</span><span>バイブコーディング</span><span>Three.js</span><span>個人開発</span>
+      </div>
+      <div class="wp-qr reveal delay-1">
+        <a class="wp-qr-play" href="https://oji-blade.vercel.app" target="_blank" rel="noopener noreferrer">▶ Play</a>
+        <p class="wp-qr-note">スマホの縦持ち推奨(PCはマウスで遊べます)</p>
+      </div>
+    </header>
+
+    <!-- ▼▼ メインビジュアル ▼▼ -->
+    <div class="wp-hero wp-hero-photo reveal">
+      <img decoding="async" src="../assets/card_ojiblade.webp" alt="おじブレードのタイトル画面・技名演出・おじ作成画面" />
+    </div>
+
+    <!-- ▼▼ どんなゲームか ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">01</span>Overview — 意地と肩の張り合い。</h2>
+      <p>「おじブレード」は、スーツ姿のおじさん同士が円形のステージで肩をぶつけ合い、相手を場外に押し出すか、気力を0にしたら勝ちという対戦ゲームです。ベイブレードのようなコマ対戦の気持ちよさに、会社員あるあるのパロディを掛け合わせました。インストール不要で、スマホのブラウザからすぐに遊べます。</p>
+      <div class="wp-hiw">
+        <div><span class="wp-hiw-label">Who</span><span class="wp-hiw-text">スキマ時間に遊びたい人</span><span class="wp-hiw-tail">が</span></div>
+        <div><span class="wp-hiw-label">Why</span><span class="wp-hiw-text">指1本で、短く熱く盛り上がる</span><span class="wp-hiw-tail">ための</span></div>
+        <div><span class="wp-hiw-label">How</span><span class="wp-hiw-text">3D対戦ブラウザゲーム</span></div>
+      </div>
+    </section>
+
+    <!-- ▼▼ 担当・期間・ツール ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">02</span>Project Info</h2>
+      <dl class="wp-info">
+        <div><dt>担当</dt><dd>企画・仕様設計・実装・サウンド(個人開発)</dd></div>
+        <div><dt>ツール</dt><dd>
+          <div class="tool-icons wp-tools">
+            <span class="tool-icon tool-vercel" title="Vercel"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#fff" d="m12 1.608 12 20.784H0Z"/></svg></span>
+            <span class="tool-icon tool-claude" title="Claude"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="#d97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span>
+          </div>
+          <span style="display:block; margin-top: 8px; font-size: 0.82rem; color: var(--ink-soft);">Three.js(3D描画)/ Rapier(物理演算)/ TypeScript / Vite / Web Audio / Vitest</span>
+        </dd></div>
+        <div><dt>製作時期</dt><dd>2026年12月</dd></div>
+        <div><dt>メンバー</dt><dd>1人</dd></div>
+        <div><dt>製作形態</dt><dd>個人開発(自主制作)</dd></div>
+      </dl>
+    </section>
+
+    <!-- ▼▼ 企画で決めたこと ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">03</span>Planning — 作る前に、ルールを決める</h2>
+      <p>AIに実装を任せる前に、遊びの核・守るべき線・将来の拡張まで含めた仕様書を書き、実装計画のすり合わせから始めました。</p>
+      <div class="wp-origin-grid">
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">最優先</span>
+          <h4>スマホ縦持ち・片手で遊べること</h4>
+          <p>バトル中の操作は「長押しで踏ん張る」「スワイプで肩パン突進」の2つだけに絞り、指1本で遊べるようにしました。</p>
+        </div>
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">見せ場</span>
+          <h4>技名の演出に全振りする</h4>
+          <p>大きな衝突が起きた瞬間、おじ名入りの技名を画面いっぱいに叩きつけます。一番盛り上がる瞬間を、企画段階で決めておきました。</p>
+        </div>
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">配慮</span>
+          <h4>笑えるパロディにとどめる</h4>
+          <p>テーマはおじさん同士の意地の張り合い。通行人にぶつかるなど、実際の迷惑行為を連想させる要素は入れないと最初に決めました。</p>
+        </div>
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">拡張性</span>
+          <h4>次のオンライン対戦を見据える</h4>
+          <p>今回はCPU戦まで。ただしプレイヤーとCPUの操作を同じ形のデータで扱い、あとから通信対戦の相手に差し替えられる設計にしました。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▼▼ 遊び方 ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">04</span>How to play — 作って、ぶつけて、叫ぶ。</h2>
+      <div class="wp-flow wp-flow-4">
+        <figure>
+          <img decoding="async" src="../assets/ojiblade_title.webp" alt="おじブレードのタイトル画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">1</span>出社する</figcaption>
+        </figure>
+        <figure>
+          <img decoding="async" src="../assets/ojiblade_create.webp" alt="おじ名と4部位の装備を選ぶ、おじ作成画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">2</span>おじを作る</figcaption>
+        </figure>
+        <figure>
+          <img decoding="async" src="../assets/ojiblade_battle.webp" alt="円形ステージで2人のおじが対戦しているバトル画面" loading="lazy" />
+          <figcaption><span class="wp-flow-num">3</span>肩でぶつかる</figcaption>
+        </figure>
+        <figure>
+          <img decoding="async" src="../assets/ojiblade_skill.webp" alt="技名「終電の覇者式 ソーン・セールス」が画面いっぱいに表示された演出" loading="lazy" />
+          <figcaption><span class="wp-flow-num">4</span>技名が出る</figcaption>
+        </figure>
+      </div>
+      <div class="wp-hiw" style="margin-top: 28px;">
+        <div><span class="wp-hiw-label">1</span><span class="wp-hiw-text">ランチ:引っぱって離す</span><span class="wp-hiw-tail">パチンコのように、引いた向きと逆へ飛び出す</span></div>
+        <div><span class="wp-hiw-label">2</span><span class="wp-hiw-text">踏ん張り:長押し</span><span class="wp-hiw-tail">押し出されにくくなるが、気力が減っていく</span></div>
+        <div><span class="wp-hiw-label">3</span><span class="wp-hiw-text">肩パン:スワイプ</span><span class="wp-hiw-tail">スワイプした向きへ突進。使ったあと3秒は使えない</span></div>
+        <div><span class="wp-hiw-label">4</span><span class="wp-hiw-text">上司コマ:ボタン</span><span class="wp-hiw-tail">小さな上司のコマを投げる。何の役職が出るかは運</span></div>
+      </div>
+      <p style="margin-top: 20px;">3本勝負の2本先取。相手を場外に落とすか、気力を0にすれば1本です。CPUは「やさしい/ふつう/つよい」の3段階で、反応の遅さや判断ミスの確率を難易度ごとに変えています。</p>
+    </section>
+
+    <!-- ▼▼ こだわり ▼▼ -->
+    <section class="wp-section reveal">
+      <h2><span class="wp-section-num">05</span>Highlight — 中二病 × サラリーマンあるある</h2>
+      <p>技名は「中二病全開 × 会社員ネタ」というルールで、すべてオリジナルで用意しました。漢字の技名にカタカナの読みを付け、そこにプレイヤーが付けたおじ名が入ります。</p>
+      <div class="wp-origin-pair">
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">技名の例</span>
+          <h4>漆黒ノ稟議書<br />(ダーク・リンギ)</h4>
+          <p>穿て、{おじ名}ノ定時退社(クロックアウト・ストライク)/最終奥義・{おじ名} 定年退職ノ黄昏(ラグナロク・リタイアメント)</p>
+        </div>
+        <em class="wp-origin-arrow" aria-hidden="true">+</em>
+        <div class="wp-origin-card">
+          <span class="wp-origin-tag">装備の例</span>
+          <h4>バブル期の肩パッド<br />すり減った革靴</h4>
+          <p>肩パッド・スーツ・靴・頭の4部位を付け替えると、見た目とステータスがその場で変わります。トゲ付き肩パッドには専用の技も。</p>
+        </div>
+      </div>
+      <p style="margin-top: 24px;">衝突の瞬間に一瞬止まり、少しスローになってから技名が叩きつけられます。BGM全7曲と効果音もコードで作曲し、昭和歌謡風のメロディで世界観をそろえました。数値や技名、セリフはすべて設定ファイルに分け、CPU同士を30試合戦わせるシミュレーションでバランスを確認しながら調整しています。</p>
+    </section>
+
+    <div class="wp-cta reveal">
+      <a class="wp-qr-play" href="https://oji-blade.vercel.app" target="_blank" rel="noopener noreferrer">▶ ブラウザで遊ぶ</a>
+    </div>
+
+    <div class="wp-back-bottom-wrap reveal">
+      <a class="wp-back-bottom" href="../index.html#works">← Projects に戻る</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Minami Morikawa — made with soft colors</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

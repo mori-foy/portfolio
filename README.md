@@ -25,6 +25,7 @@ index.html          トップページ(About / Projects / Contact)
 works/               各プロジェクトの詳細ページ
   uchinoko.html        うちの子製作所
   senryu.html          川柳なう。
+  ojiblade.html        おじブレード
   research-ui.html     Object-first or Task-first?(論文: Journal of the Science of Design)
   tcusmart.html        TCU smart
   tekurun.html         テクルン
