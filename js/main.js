@@ -33,63 +33,74 @@ uniform vec2 uRes;
 uniform float uT;
 uniform vec2 uMouse;
 
-vec3 mod289(vec3 x){return x - floor(x*(1.0/289.0))*289.0;}
-vec2 mod289(vec2 x){return x - floor(x*(1.0/289.0))*289.0;}
-vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}
-float snoise(vec2 v){
-  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
-  vec2 i = floor(v + dot(v, C.yy));
-  vec2 x0 = v - i + dot(i, C.xx);
-  vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-  vec4 x12 = x0.xyxy + C.xxzz;
-  x12.xy -= i1;
-  i = mod289(i);
-  vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
-  vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
-  m = m*m; m = m*m;
-  vec3 x = 2.0*fract(p*C.www)-1.0;
-  vec3 h = abs(x)-0.5;
-  vec3 ox = floor(x+0.5);
-  vec3 a0 = x-ox;
-  m *= 1.79284291400159 - 0.85373472095314*(a0*a0+h*h);
-  vec3 g;
-  g.x = a0.x*x0.x + h.x*x0.y;
-  g.yz = a0.yz*x12.xz + h.yz*x12.yw;
-  return 130.0*dot(m, g);
+float bayer4(vec2 f){
+  vec2 c = mod(floor(f), 4.0);
+  float i = c.x + c.y * 4.0;
+  if(i< 1.0) return  0.0/16.0; if(i< 2.0) return  8.0/16.0; if(i< 3.0) return  2.0/16.0; if(i< 4.0) return 10.0/16.0;
+  if(i< 5.0) return 12.0/16.0; if(i< 6.0) return  4.0/16.0; if(i< 7.0) return 14.0/16.0; if(i< 8.0) return  6.0/16.0;
+  if(i< 9.0) return  3.0/16.0; if(i<10.0) return 11.0/16.0; if(i<11.0) return  1.0/16.0; if(i<12.0) return  9.0/16.0;
+  if(i<13.0) return 15.0/16.0; if(i<14.0) return  7.0/16.0; if(i<15.0) return 13.0/16.0; return 5.0/16.0;
 }
-float fbm(vec2 p){
-  float f = 0.0;
-  float a = 0.5;
-  for(int i = 0; i < 4; i++){ f += a*snoise(p); p *= 2.03; a *= 0.5; }
-  return 0.5 + 0.5*f;
+float hash(float n){ return fract(sin(n * 91.3458) * 47453.5453); }
+
+// 降ってくるドットの色(パステルを少しだけ濃くしたもの)
+vec3 dotColor(float r){
+  if(r < 0.30) return vec3(0.616, 0.722, 0.910);  // accent
+  if(r < 0.55) return vec3(0.435, 0.796, 0.878);  // sky
+  if(r < 0.80) return vec3(0.722, 0.643, 0.906);  // lavender
+  return vec3(0.910, 0.627, 0.784);               // pink
 }
+
+// 1層ぶんのドットの雨。列ごとに速さ・開始位置・色が違う。
+// cell=列の間隔 gap=ドットの縦の間隔 sz=ドットの大きさ trail=尾の長さ(ドット数)
+float rain(vec2 fc, float cell, float gap, float sz, float speed, float trail, float seed, out float pick){
+  float colI = floor(fc.x / cell);
+  float r1 = hash(colI * 1.17 + seed);
+  float r2 = hash(colI * 3.71 + seed * 1.9);
+  pick = hash(colI * 9.13 + seed * 0.7);
+  if(r2 < 0.45 || mod(fc.x, cell) >= sz) return 0.0;
+  float py = uRes.y - fc.y;                       // 上からの距離
+  float span = uRes.y + trail * gap * 1.5;
+  float head = mod(r1 * span * 5.0 + uT * speed * (0.7 + 0.6 * r2), span);
+  float k = floor(head / gap) - floor(py / gap);  // 先頭から何個目のドットか
+  if(k < 0.0 || k >= trail || mod(py, gap) >= sz) return 0.0;
+  return 1.0 - k / trail;
+}
+
 void main(){
-  vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = uv;
-  p.x *= uRes.x / uRes.y;
-  float t = uT * 0.05;
-  vec2 m = uMouse;
-  m.x *= uRes.x / uRes.y;
-  float md = distance(p, m);
-  vec2 mw = (p - m) * exp(-md * 1.4) * 0.45;
-  vec2 q = vec2(fbm(p*0.8 + vec2(0.0, t)), fbm(p*0.8 + vec2(5.2, t*1.35)));
-  vec2 r = vec2(fbm(p*0.95 + 1.5*q + vec2(1.7, 9.2) + mw), fbm(p*0.95 + 1.5*q + vec2(8.3, 2.8) - mw));
-  float n = fbm(p*0.75 + 1.4*r);
+  vec2 fc = gl_FragCoord.xy;
+  vec2 uv = fc / uRes;
+  float asp = uRes.x / uRes.y;
+  vec2 p = vec2(uv.x * asp, uv.y);
+
+  // 異空間の背景: ほぼ止まったパステルのにじみと、ぼんやり光る入口
   vec3 white = vec3(0.992);
-  vec3 blue  = vec3(0.694, 0.898, 0.965);
-  vec3 lav   = vec3(0.804, 0.749, 0.945);
+  vec3 blue  = vec3(0.812, 0.894, 0.961);
+  vec3 lav   = vec3(0.867, 0.824, 0.941);
   vec3 pink  = vec3(0.961, 0.827, 0.906);
   vec3 mint  = vec3(0.784, 0.925, 0.851);
-  vec3 lemon = vec3(0.969, 0.941, 0.769);
   vec3 col = white;
-  col = mix(col, blue,  smoothstep(0.38, 0.85, q.x) * 0.70);
-  col = mix(col, pink,  smoothstep(0.40, 0.90, r.y) * 0.24);
-  col = mix(col, lav,   smoothstep(0.50, 0.95, n)   * 0.22);
-  col = mix(col, mint,  smoothstep(0.55, 0.95, q.y) * 0.34);
-  col = mix(col, lemon, smoothstep(0.62, 1.00, r.x) * 0.24);
-  col = mix(col, white, 0.14);
-  col = mix(col, white, smoothstep(0.45, 1.0, distance(uv, vec2(0.5, 0.45)) * 1.3));
-  gl_FragColor = vec4(col, 1.0);
+  col = mix(col, lav,  smoothstep(0.95, 0.0, distance(p, vec2(0.20 * asp, 1.05))) * 0.80);
+  col = mix(col, blue, smoothstep(0.95, 0.0, distance(p, vec2(0.88 * asp, 0.90))) * 0.85);
+  col = mix(col, pink, smoothstep(0.80, 0.0, distance(p, vec2(0.95 * asp, 0.02))) * 0.50);
+  col = mix(col, mint, smoothstep(0.70, 0.0, distance(p, vec2(0.04 * asp, 0.08))) * 0.40);
+  vec2 gate = vec2(0.64 * asp, 0.52);
+  float gd = distance(p, gate);
+  float breathe = 0.5 + 0.5 * sin(uT * 0.35);     // 入口がゆっくり呼吸する
+  col = mix(col, white, smoothstep(0.62, 0.0, gd) * (0.55 + 0.1 * breathe));
+  col = mix(col, lav, smoothstep(0.010, 0.0, abs(gd - 0.30)) * 0.35);
+  col = mix(col, blue, smoothstep(0.008, 0.0, abs(gd - 0.42)) * 0.22);
+  const float LV = 24.0;
+  col = floor(col * LV + bayer4(fc)) / LV;        // ドットの濃淡で表現
+
+  // 上から降ってくるドット(奥→手前の3層)。マウスの近くでは少し強く光る
+  float glow = smoothstep(uRes.y * 0.35, 0.0, distance(fc, uMouse * uRes));
+  float pick; float v;
+  v = rain(fc,  7.0, 4.0, 1.0, 14.0, 10.0,  1.0, pick); col = mix(col, dotColor(pick), v * 0.30 * (1.0 + glow));
+  v = rain(fc, 11.0, 6.0, 2.0, 26.0, 12.0,  7.0, pick); col = mix(col, dotColor(pick), v * 0.50 * (1.0 + 0.6 * glow));
+  v = rain(fc, 19.0, 9.0, 3.0, 45.0,  8.0, 13.0, pick); col = mix(col, dotColor(pick), min(v * 0.80 * (1.0 + 0.4 * glow), 1.0));
+
+  gl_FragColor = vec4(min(col, vec3(0.992)), 1.0);
 }`;
 
       function shader(type, src) {
@@ -121,9 +132,10 @@ void main(){
 
       function resize() {
         const rect = glCanvas.getBoundingClientRect();
-        const dpr = Math.min(devicePixelRatio || 1, 1.75);
-        glCanvas.width = Math.max(1, Math.round(rect.width * dpr));
-        glCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+        // ドット絵調: 1ドット=PIXEL CSSピクセルの低解像度で描き、CSSで拡大する
+        const PIXEL = 2;
+        glCanvas.width = Math.max(1, Math.ceil(rect.width / PIXEL));
+        glCanvas.height = Math.max(1, Math.ceil(rect.height / PIXEL));
         gl.viewport(0, 0, glCanvas.width, glCanvas.height);
       }
 

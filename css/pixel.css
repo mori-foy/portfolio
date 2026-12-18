@@ -1,0 +1,40 @@
+/* ============================================================
+   DOT EXPRESSION — style.css の上に重ねる「ドット表現」レイヤー
+   デザイン(配置・角丸・フォント・パステル配色)はそのまま。
+   表現だけを、細かいドットのディザ + 光のにじみ・色ズレにする。
+   - Heroの背景: 2pxドットのディザ(js/main.js のシェーダー)
+   - 写真・作品画像には何もかけない(成果物の見え方を変えないため)
+   - 見出し: ほんのり発光 + 左右の色ズレ
+   - 区切り線・ヘッダー線・進捗バー: 点線
+   ============================================================ */
+
+.hero-gl { image-rendering: pixelated; filter: saturate(1.12) contrast(1.03); }
+img[src$=".gif"], .marquee-runner { image-rendering: pixelated; }
+
+/* ------------------------------------------------------------
+   見出し: 発光 + 左右の色ズレ
+   ------------------------------------------------------------ */
+.hero-name, .section-title, .wp-title {
+  text-shadow:
+    -1px 0 rgba(245, 140, 190, 0.40),
+    1px 0 rgba(111, 203, 224, 0.50),
+    0 0 16px rgba(157, 184, 232, 0.50);
+}
+
+/* ------------------------------------------------------------
+   線を点線に
+   ------------------------------------------------------------ */
+.site-header {
+  border-bottom: 0;
+  background-image: radial-gradient(circle, rgba(139, 134, 153, 0.55) 0.9px, transparent 1.2px);
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+.history li { border-bottom-style: dotted !important; }
+.progress-bar {
+  height: 4px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
+          mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
+}
+
