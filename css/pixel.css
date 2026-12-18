@@ -374,3 +374,16 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
 @media (max-width: 520px) { .tag-grid { gap: 34px 24px; min-height: 180px; } }
 #qa .about-faq { max-width: 820px; margin: 0 auto; }
 .tag-grid .featured-badge { left: auto; right: 10px; top: 10px; padding: 4px 10px; font-size: 0.6rem; }
+
+/* 用語の説明(論文ページの「fNIRSとは」) */
+.wp-term {
+  margin-top: 28px; padding: 22px 24px; border-radius: 18px; scroll-margin-top: 130px;
+  background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.95); border-left: 3px solid var(--accent-sky);
+  box-shadow: 0 10px 26px rgba(111, 140, 200, 0.12);
+}
+.wp-term h3 { font-size: 1.05rem; margin-bottom: 10px; color: var(--ink); }
+.wp-term p { font-size: 0.92rem; margin-bottom: 0.8em; }
+.wp-term:target { border-left-color: #3f8fb0; box-shadow: 0 0 0 2px rgba(110, 200, 225, 0.55), 0 10px 26px rgba(111, 140, 200, 0.16); }
+.about-faq-a .wp-inline-link { text-decoration: underline; font-weight: 700; }
+.wp-shot img[width] { height: auto; }
+html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途中を流さず直接移動 */

@@ -56,7 +56,7 @@
 
     <!-- ▼▼ メインビジュアル ▼▼ -->
     <div class="wp-hero wp-hero-photo reveal">
-      <img decoding="async" src="../assets/card_research.webp" alt="論文のグラフィカルアブストラクトと実験の様子" />
+      <img width="1600" height="1200" decoding="async" src="../assets/card_research.webp" alt="論文のグラフィカルアブストラクトと実験の様子" />
     </div>
 
     <!-- ▼▼ 研究の問い ▼▼ -->
@@ -106,7 +106,7 @@
         実験のために、メモ・ATM・写真・ショッピングの4つのアプリを、それぞれOUI版とTUI版の2通りずつ、計8画面制作しました。UIの「順序」以外の差が出ないよう、すべて白黒・同じフォント・iPhone 13サイズの枠にそろえています。
       </p>
       <figure class="wp-shot wp-shot-logo wp-shot-flush" style="margin: 28px 0;">
-        <img decoding="async" src="../assets/research_screens.webp" alt="メモ・ATM・写真・ショッピングの4アプリについて、OUI版とTUI版の画面を並べた図" loading="lazy" />
+        <img width="1548" height="1596" decoding="async" src="../assets/research_screens.webp" alt="メモ・ATM・写真・ショッピングの4アプリについて、OUI版とTUI版の画面を並べた図" loading="lazy" />
         <figcaption>実験用に制作した8つの画面(左:OUI / 右:TUI)</figcaption>
       </figure>
       <p>
@@ -117,6 +117,16 @@
         <div><span class="wp-hiw-label">2</span><span class="wp-hiw-text">操作エラー</span><span class="wp-hiw-tail">操作の誤りをコード化して集計</span></div>
         <div><span class="wp-hiw-label">3</span><span class="wp-hiw-text">使いやすさ</span><span class="wp-hiw-tail">アプリごとに、どちらが使いやすいかを選択</span></div>
         <div><span class="wp-hiw-label">4</span><span class="wp-hiw-text">所要時間</span><span class="wp-hiw-tail">課題を終えるまでの時間</span></div>
+      </div>
+      <div class="wp-term" id="fnirs">
+        <h3>fNIRSとは</h3>
+        <p>
+          fNIRS(機能的近赤外分光法)は、近赤外光を頭に当てて、脳の血流の変化を測る方法です。体に傷をつけず、実際に操作している間の変化を続けて記録できます。考えている内容そのものが分かるわけではありませんが、額のあたりの反応は、課題の負荷に応じて大きくなることが知られています。
+        </p>
+        <p>
+          この研究では、額に着けるウェアラブル装置で左右2か所(Fp1・Fp2)の血流の変化を測り、UIの順序による脳の負担の違いを調べました。
+        </p>
+        <a class="wp-inline-link" href="https://www.jstage.jst.go.jp/article/jsd/10/2/10_2_111/_pdf#page=1" target="_blank" rel="noopener noreferrer">論文での説明を読む(1章・英語PDF) ↗</a>
       </div>
       <div class="wp-gallery wp-gallery-center" style="margin-top: 28px;">
         <figure class="wp-shot"><img decoding="async" src="../assets/research_experiment.webp" alt="スマートフォンのアプリを操作している実験の様子" loading="lazy" /><figcaption>実験の様子</figcaption></figure>
@@ -184,5 +194,18 @@
 </footer>
 
 <script src="../js/main.js"></script>
+  <script>
+    // #fnirs で開いたとき、読み込みで高さが変わったあとに位置を合わせ直す(先に自分で動かした人はそのまま)
+    (() => {
+      const el = location.hash === "#fnirs" && document.getElementById("fnirs");
+      if (!el) return;
+      // 日本語フォントは遅れて反映され、上の文章の高さが変わるので、高さが変わるたびに合わせる
+      const ro = new ResizeObserver(() => el.scrollIntoView({ block: "start", behavior: "auto" }));
+      const stop = () => ro.disconnect();
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((e) => addEventListener(e, stop, { once: true, passive: true }));
+      ro.observe(document.body);
+      setTimeout(stop, 15000);
+    })();
+  </script>
 </body>
 </html>
