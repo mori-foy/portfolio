@@ -1071,7 +1071,7 @@ body.hero-in .line-inner { transform: translateY(0); }
   gap: 8px;
   margin-top: 18px;
 }
-.wp-tags span {
+.wp-tags a {
   font-family: var(--font-accent);
   font-size: 0.72rem;
   padding: 4px 14px;
