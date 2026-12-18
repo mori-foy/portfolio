@@ -157,7 +157,6 @@ body {
   box-shadow: -6px 0 14px -6px rgba(111, 203, 224, 0.7), 0 8px 20px rgba(111, 140, 200, 0.12);
   backdrop-filter: blur(8px);
 }
-.wp-title { font-family: var(--font-future); font-weight: 400; letter-spacing: 0.05em; }
 
 .wp-section h2 .wp-section-num { color: var(--accent-sky); opacity: 1; font-family: var(--font-hud); }
 
@@ -192,3 +191,12 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
 .wp-info { padding: 6px clamp(18px, 3vw, 28px); border-radius: 16px; }
 .wp-info > div:last-child { border-bottom: 0; }
 @media (max-width: 520px) { .wp-info > div { gap: 14px; } }
+
+/* 作品タイトル(クリック後の詳細ウィンドウ・作品ページ上部):
+   英字は Michroma、日本語は本文と同じ Zen Kaku Gothic New にそろえる */
+.work-modal-title, .wp-title {
+  font-family: "Michroma", "Zen Kaku Gothic New", sans-serif;
+  font-weight: 700;
+  font-synthesis-weight: none;   /* Michroma に偽の太字をかけない */
+  letter-spacing: 0.04em;
+}
