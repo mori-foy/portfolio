@@ -58,7 +58,10 @@ vec3 dotColor(float r){
 vec2 coverUV(vec2 uv){
   float ra = uRes.x / uRes.y, ri = uImgSize.x / uImgSize.y;
   vec2 s = ra > ri ? vec2(1.0, ri / ra) : vec2(ra / ri, 1.0);
-  return (uv - 0.5) * s * 0.96 + 0.5 + (uMouse - 0.5) * vec2(-0.02, 0.012);
+  s *= 0.96;
+  // 空を多く見せる: 画像を下にずらす。上にはみ出した分は画像の一番上の空の色が続く
+  float cy = 0.65;
+  return (uv - 0.5) * s + vec2(0.5, cy) + (uMouse - 0.5) * vec2(-0.02, 0.012);
 }
 vec3 img(vec2 uv){ return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb; }
 
