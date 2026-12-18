@@ -273,7 +273,6 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.8); }
   .nav a { padding: 12px 0; }        /* 指で押しやすい高さに */
   .hero-kicker { font-size: 0.72rem; }
   .wp-qr-note { font-size: 0.76rem; }
-  .wp-qr-play { font-size: 0.8rem; padding: 10px 22px; }
   /* 小さすぎる文字を読める大きさに */
   .wp-gallery-compact figcaption, .wp-evo .wp-float figcaption { font-size: 0.72rem; line-height: 1.5; }
   .wp-kpi-value .wp-kpi-arrow { font-size: 0.8rem; }
@@ -422,3 +421,27 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .works-all-btn:hover, .works-all-btn:focus-visible { transform: translateY(-2px); background: #fff; box-shadow: 0 12px 26px rgba(90, 170, 205, 0.28); }
 .works-all-btn i { width: 8px; height: 8px; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(45deg); transition: transform 0.25s ease; }
 .works-all-btn[aria-expanded="true"] i { transform: translateY(2px) rotate(225deg); }
+
+/* App Store / Play など、作品を開くボタン。ページで一番目立つ鮮やかな青のベタ+大きめ */
+.wp-qr-play, .wp .work-modal-link {
+  justify-content: center;
+  font-size: 0.95rem; line-height: 1.3; white-space: nowrap;
+  padding: 15px 30px;
+  background: #005cff; color: #fff;
+  box-shadow: 0 8px 20px rgba(5, 20, 60, 0.28);
+}
+.wp-qr-play:hover, .wp-qr-play:focus-visible, .wp .work-modal-link:hover, .wp .work-modal-link:focus-visible {
+  background: #050a1c; box-shadow: 0 12px 26px rgba(5, 20, 60, 0.36);
+}
+.wp-cta .wp-qr-play { font-size: 1.05rem; padding: 18px 44px; }
+.wp-qr-note { max-width: 190px; color: var(--ink); font-size: 0.74rem; }
+@media (max-width: 640px) {
+  .wp-qr-play { flex: 1; min-height: 52px; }
+  .wp-qr-note { max-width: none; }
+  .wp-cta .wp-qr-play { display: flex; }
+}
+/* タブレット幅では見出しに重なるので、スマホと同じくタグの下に置く */
+@media (max-width: 768px) {
+  .wp-qr { position: static; flex-direction: row; flex-wrap: wrap; margin-top: 18px; }
+  .wp-qr-note { max-width: none; width: 100%; text-align: left; }
+}
