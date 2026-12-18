@@ -59,25 +59,8 @@ void main(){
   float asp = uRes.x / uRes.y;
   vec2 p = vec2(uv.x * asp, uv.y);
 
-  // 異空間の背景: ほぼ止まったパステルのにじみと、ぼんやり光る入口
-  vec3 white = vec3(0.992);
-  vec3 blue  = vec3(0.812, 0.894, 0.961);
-  vec3 lav   = vec3(0.867, 0.824, 0.941);
-  vec3 pink  = vec3(0.961, 0.827, 0.906);
-  vec3 mint  = vec3(0.784, 0.925, 0.851);
-  vec3 col = white;
-  col = mix(col, lav,  smoothstep(0.95, 0.0, distance(p, vec2(0.20 * asp, 1.05))) * 0.80);
-  col = mix(col, blue, smoothstep(0.95, 0.0, distance(p, vec2(0.88 * asp, 0.90))) * 0.85);
-  col = mix(col, pink, smoothstep(0.80, 0.0, distance(p, vec2(0.95 * asp, 0.02))) * 0.50);
-  col = mix(col, mint, smoothstep(0.70, 0.0, distance(p, vec2(0.04 * asp, 0.08))) * 0.40);
-  vec2 gate = vec2(0.64 * asp, 0.52);
-  float gd = distance(p, gate);
-  float breathe = 0.5 + 0.5 * sin(uT * 0.35);     // 入口がゆっくり呼吸する
-  col = mix(col, white, smoothstep(0.62, 0.0, gd) * (0.55 + 0.1 * breathe));
-  col = mix(col, lav, smoothstep(0.010, 0.0, abs(gd - 0.30)) * 0.35);
-  col = mix(col, blue, smoothstep(0.008, 0.0, abs(gd - 0.42)) * 0.22);
-  const float LV = 24.0;
-  col = floor(col * LV + bayer4(fc)) / LV;        // ドットの濃淡で表現
+  // 背景は白のまま(グラデーションなし)
+  vec3 col = vec3(0.992);
 
   // 一粒ずつパラパラ降るドット。奥(小さく・遅く・淡い)→手前(大きく・速く・濃い)の6層。
   // マウスを動かすと手前の層ほど大きくずれて、奥行き(視差)が出る。
@@ -85,25 +68,28 @@ void main(){
     float z = float(i) / 5.0;
     float fi = float(i);
     float cell = mix(9.0, 38.0, z);                 // 粒の間隔
-    float sz = floor(mix(1.0, 4.0, z * z) + 0.5);   // 粒の大きさ
-    float spd = mix(5.0, 46.0, z * z);              // 落ちる速さ
-    vec2 q = fc + (uMouse - 0.5) * uRes * mix(0.004, 0.07, z * z);
-    q.x += fi * 37.0 + sin(uT * 0.25 + fi) * mix(1.0, 6.0, z);
-    q.y += uT * spd + fi * 91.0;
+    float u = z > 0.5 ? 2.0 : 1.0;                  // 1マスの大きさ(手前は2倍)
+    bool star = z > 0.7;                             // 手前の粒はゲームのキラッとした十字
+    float sz = star ? 3.0 * u : u;
+    float spd = mix(3.0, 26.0, z * z);              // 落ちる速さ
+    vec2 q = fc + floor((uMouse - 0.5) * uRes * mix(0.004, 0.07, z * z));
+    q.x += fi * 37.0;
+    q.y += floor(uT * spd) + fi * 91.0;              // 1マスずつカクッと落ちる
     vec2 id = floor(q / cell);
     vec2 f = q - id * cell;
-    if(h21(id + fi * 17.1) > mix(0.10, 0.20, z)) continue;   // まばらに
+    if(h21(id + fi * 17.1) > mix(0.035, 0.06, z)) continue;   // まばらに
     vec2 pos = floor(vec2(h21(id + 3.1), h21(id + 7.7)) * (cell - sz));
-    vec2 d = f - pos;
-    float a = mix(0.18, 0.85, z) * (0.75 + 0.25 * sin(uT * 0.8 + h21(id) * 40.0));
+    vec2 g = floor((f - pos) / u);
+    bool hit = star
+      ? (g.x >= 0.0 && g.x <= 2.0 && g.y >= 0.0 && g.y <= 2.0 && abs(g.x - 1.0) + abs(g.y - 1.0) <= 1.0)
+      : (g.x == 0.0 && g.y == 0.0);
+    if(!hit) continue;
+    // 明るさは段階的に(ゲームの点滅のように、ゆっくり)
+    float tw = floor(2.99 * (0.5 + 0.5 * sin(uT * 0.9 + h21(id) * 40.0))) / 2.0;
+    float a = mix(0.35, 1.0, z) * (0.6 + 0.4 * tw);
     vec3 c = dotColor(h21(id + 11.3));
-    if(d.x >= 0.0 && d.x < sz && d.y >= 0.0 && d.y < sz){
-      col = mix(col, c, a);
-    } else if(z > 0.7){
-      // 手前の粒だけ、ほんのり光のにじみ
-      float g = smoothstep(sz * 2.2, 0.0, length(d - sz * 0.5));
-      col = mix(col, c, g * 0.18);
-    }
+    if(star && g.x == 1.0 && g.y == 1.0) c = mix(c, vec3(1.0), 0.55);   // 十字の中心は白く光る
+    col = mix(col, c, a);
   }
 
   gl_FragColor = vec4(min(col, vec3(0.992)), 1.0);
@@ -139,7 +125,7 @@ void main(){
       function resize() {
         const rect = glCanvas.getBoundingClientRect();
         // ドット絵調: 1ドット=PIXEL CSSピクセルの低解像度で描き、CSSで拡大する
-        const PIXEL = 2;
+        const PIXEL = 3;
         glCanvas.width = Math.max(1, Math.ceil(rect.width / PIXEL));
         glCanvas.height = Math.max(1, Math.ceil(rect.height / PIXEL));
         gl.viewport(0, 0, glCanvas.width, glCanvas.height);
