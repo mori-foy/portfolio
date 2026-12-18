@@ -68,9 +68,9 @@ vec3 dotColor(float r){
   return vec3(0.722, 0.643, 0.906);               // lavender(ピンクは使わない)
 }
 
-// 2枚の画像は、中央のタワーと地平線が同じ位置に重なるようにそろえ、タワーを画面の左右中央に置く
-const vec2 TOWER0 = vec2(0.4995, 0.4940);   // 東京タワー
-const vec2 TOWER1 = vec2(0.5205, 0.5146);   // 未来の街の塔
+// 2枚の画像は、中央のタワーの先端が同じ位置に重なるようにそろえ、タワーを画面の左右中央に置く
+const vec2 TOWER0 = vec2(0.4995, 0.5463);   // 東京タワーの先端
+const vec2 TOWER1 = vec2(0.5205, 0.6045);   // 未来の街の塔の先端
 // 画像を画面いっぱいに(はみ出す分は切る)。マウスでわずかに視差
 vec2 coverUV(vec2 uv){
   float ra = uRes.x / uRes.y, ri = uImgSize.x / uImgSize.y;
@@ -89,7 +89,7 @@ vec3 img(vec2 uv){
   if(uMix >= 1.0) return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb;
   vec2 d = uv - TOWER1;
   // 東京はできるだけ引きで見せる(画像の端が見えないぎりぎりまで。縦長の画面ほど引ける)
-  float wide = min(1.45, 0.497 / (0.036 + 0.435 * min(1.0, uRes.x / uRes.y)));
+  float wide = min(1.30, 0.497 / (0.036 + 0.435 * min(1.0, uRes.x / uRes.y)));
   vec2 ta = TOWER0 + d * wide;
   vec3 a = texture2D(uImg0, clamp(ta, 0.001, 0.999)).rgb;
   // 画像より上は一番上の空の色を続ける。縦すじが出ないよう、横方向だけならす
