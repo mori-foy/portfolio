@@ -57,10 +57,11 @@ vec3 dotColor(float r){
 vec2 coverUV(vec2 uv){
   float ra = uRes.x / uRes.y, ri = uImgSize.x / uImgSize.y;
   vec2 s = ra > ri ? vec2(1.0, ri / ra) : vec2(ra / ri, 1.0);
-  s *= 0.96;
+  s *= 0.88;                                   // 揺れても端が見えないよう少し拡大
   // 空を多く見せる: 画像を下にずらす。上にはみ出した分は画像の一番上の空の色が続く
   float cy = 0.65;
-  return (uv - 0.5) * s + vec2(0.5, cy) + (uMouse - 0.5) * vec2(-0.02, 0.012);
+  vec2 sway = vec2(sin(uT * 0.13), cos(uT * 0.09)) * vec2(0.012, 0.008);   // 何もしなくてもゆっくり漂う
+  return (uv - 0.5) * s + vec2(0.5, cy) + (uMouse - 0.5) * vec2(-0.06, 0.035) + sway;   // マウスで大きめに揺れる
 }
 vec3 img(vec2 uv){ return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb; }
 
