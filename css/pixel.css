@@ -366,6 +366,8 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.8); }
   border: 1px solid #00e1ff;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
+/* タグはすべて頭に # を付けて見せる(データ側には # を書かない) */
+.tag-btn::before, .wp-tags span::before, .work-modal-tags span::before { content: "#"; margin-right: 1px; }
 .tag-btn:hover, .tag-btn:focus-visible { transform: translateY(-2px); background: #0a2f8f; }
 .tag-btn[aria-current] { background: #005cff; }
 .tag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; margin: 36px 0 64px; min-height: 260px; align-content: start; }

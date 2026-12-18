@@ -51,7 +51,7 @@
     try { tag = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* 壊れたURLは全件表示 */ }
     const hit = cards.filter((c) => tagsOf(c).includes(tag));
     const shown = hit.length ? hit : cards;
-    const title = hit.length ? tag : "すべてのプロジェクト";
+    const title = hit.length ? `#${tag}` : "すべてのプロジェクト";
     document.title = `${title} — Minami Morikawa`;
     document.getElementById("tagTitle").textContent = title;
     document.getElementById("tagCount").textContent = `${shown.length} ${shown.length === 1 ? "Project" : "Projects"}`;
