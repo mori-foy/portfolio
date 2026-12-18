@@ -115,20 +115,16 @@ void main(){
     // 背景画像を、参考画像のような「ドットのディザ + にじみ + 色ズレ」で描く
     vec2 tuv = coverUV(uv);
     vec2 px = 1.0 / uRes;
-    float wire = 0.0, ahead = 1.0;
     if(uMix < 1.0){
-      // 左から右へ走査線が通り、東京が「線だけのデータ」に分解され、そこから未来の街が組み上がる。
-      // 変わる順番はブロックごとに決まっていて、戻らないのでちらつかない。
-      // 全体の幅 0.44 は、走る子の入れ替え(下の WIPE)とそろえる
-      ahead = uv.x - uMix * 1.44;                            // 走査線からの距離(+ = まだ東京)
-      vec2 cell = floor(fc / vec2(10.0, 5.0));
-      float k = -ahead - 0.12 * h21(cell);
-      wire = step(0.0, k) * step(k, 0.30);
-      gM = step(0.15, k);
-      // 走査線のすぐ近くは、横の帯ごとに景色がずれる
-      float slice = h21(vec2(floor(fc.y / 4.0), 7.0));
-      float near = max(0.0, 1.0 - abs(ahead) / 0.07);
-      tuv.x += (slice - 0.5) * 0.09 * step(0.45, slice) * floor(near * 4.0) / 4.0;
+      // 左から右へ、細い境目で東京が未来の街に置き換わる。境目は小さな四角のブロックで欠けていく
+      // (一度変わったブロックは戻らないのでちらつかない)。幅は走る子の入れ替え(下の wipeWidth)とそろえる
+      float w = max(0.045, 16.0 / uRes.x);
+      float k = uMix * (1.0 + w) - uv.x;                     // 0〜w が境目
+      vec2 cell = floor(fc / vec2(6.0, 3.0));
+      gM = step(0.02 + 0.96 * h21(cell), k / w);
+      // 境目のすぐ近くだけ、横の帯ごとに景色が少しずれる
+      float slice = h21(vec2(floor(fc.y / 3.0), 7.0));
+      tuv.x += (slice - 0.5) * 0.03 * step(0.5, slice) * step(abs(k / w - 0.5), 0.8);
     }
     float ca = 0.6 * px.x;                                   // 左右の色ズレ
     col = vec3(img(tuv + vec2(ca, 0.0)).r, img(tuv).g, img(tuv - vec2(ca, 0.0)).b);
@@ -153,20 +149,6 @@ void main(){
     // ドットのディザで色数を減らす
     const float LVI = 14.0;
     col = floor(col * LVI + bayer4(fc)) / LVI;
-    if(wire > 0.5){
-      // 街の輪郭だけを取り出して、紺の地にシアンの線で描く
-      const vec3 L = vec3(0.299, 0.587, 0.114);
-      float dx = dot(img(tuv + vec2(px.x, 0.0)) - img(tuv - vec2(px.x, 0.0)), L);
-      float dy = dot(img(tuv + vec2(0.0, px.y)) - img(tuv - vec2(0.0, px.y)), L);
-      float e = floor(smoothstep(0.05, 0.40, length(vec2(dx, dy))) * 4.0 + 0.35) / 4.0;
-      vec2 g = mod(fc - 0.5, 20.0);
-      float grid = max(step(g.x, 0.5), step(g.y, 0.5));
-      float cross = step(g.x + g.y, 2.5) * grid;             // 格子の交点
-      col = vec3(0.016, 0.047, 0.110) + vec3(0.02, 0.13, 0.19) * grid + vec3(0.05, 0.35, 0.42) * cross;
-      col = mix(col, vec3(0.20, 0.92, 1.0), e);
-    }
-    // 走査線
-    if(uMix > 0.0 && uMix < 1.0 && abs(ahead) < 1.5 * px.x) col = vec3(0.85, 1.0, 1.0);
   } else {
     vec3 top = vec3(0.835, 0.820, 0.945);
     vec3 mid = vec3(0.840, 0.910, 0.975);
@@ -259,7 +241,7 @@ void main(){
          1. 今の東京の街を、Heroと同じドットの表現で見せる(数字は実際の読み込み具合)
          2. 読み込みが済んだら、タワーを起点にドット単位で未来の街に置き換わる
          3. 途中から名前とメニューが現れて、そのまま Hero になる */
-      const MIN_SHOW = 3200, MAX_WAIT = 8000, MORPH = 3000;
+      const MIN_SHOW = 3200, MAX_WAIT = 8000, MORPH = 2400;
       let intro = introOn ? { start: performance.now(), shown: 0, morph: 0, noTokyo: false } : null;
       if (intro) {
         window.introStarted = true;
@@ -286,14 +268,15 @@ void main(){
       const loaderBar = document.getElementById("loaderBar");
 
       // 走る子も、街の境目が通りすぎるのに合わせて左から右へ入れ替える
-      const WIPE = 0.44;
+      const wipeWidth = () => Math.max(0.045, 16 / glCanvas.width);
       const runnerNow = document.querySelector(".runner-now");
       const runnerNext = document.querySelector(".marquee-runner");
       function swapRunner(e) {
         if (!root.classList.contains("is-swapping")) return;
         const a = runnerNow.getBoundingClientRect(), b = runnerNext.getBoundingClientRect();
+        const w = wipeWidth();
         const dot = a.width / 72;   // ドット絵の1マスずつ進める
-        const x = Math.round((e * (1 + WIPE) - WIPE / 2) * glCanvas.clientWidth / dot) * dot;
+        const x = Math.round((e * (1 + w) - w / 2) * glCanvas.clientWidth / dot) * dot;
         const cut = (v, w) => Math.min(Math.max(v, 0), w);
         runnerNow.style.clipPath = `inset(0 0 0 ${cut(x - a.left, a.width)}px)`;
         runnerNext.style.clipPath = `inset(0 ${cut(b.right - x, b.width)}px 0 0)`;
@@ -319,7 +302,7 @@ void main(){
         const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         if (!intro.noTokyo) gl.uniform1f(uMix, p >= 1 ? 1 : e * 0.999);
         swapRunner(e);
-        if (p > 0.62) showSite();   // 左上が未来の街になってから文字を出す
+        if (p > 0.5) showSite();
         if (p >= 1) {
           intro.release(); intro = null;
           root.classList.remove("is-morphing", "is-swapping");
