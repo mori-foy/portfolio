@@ -138,7 +138,7 @@ void main(){
     // コントラストを弱めて、白っぽく淡い背景にする
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(vec3(lum), col, mix(1.0, 0.88, gM));                           // 彩度を少し下げる
-    col = mix(col, vec3(0.97, 0.97, 0.985), 0.17 * gM);            // 白を重ねて淡く
+    col = mix(col, vec3(0.97, 0.97, 0.985), 0.10 * gM);            // 白を重ねて淡く
     // 右上の文字の後ろだけ、ほんのり明るくして読みやすく
     float wash = smoothstep(0.7, 0.05, distance(vec2(uv.x * asp, uv.y), vec2(0.90 * asp, 0.78)));
     col = mix(col, vec3(0.975, 0.975, 0.99), wash * 0.5 * gM);
