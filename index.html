@@ -15,7 +15,7 @@
   const root = document.documentElement;
   root.classList.add("is-loading");
   const pre = document.createElement("link");
-  pre.rel = "preload"; pre.as = "image"; pre.href = "assets/loading_tokyo.webp";
+  pre.rel = "preload"; pre.as = "image"; pre.href = "assets/loading_tokyo.webp?v=2";
   document.head.append(pre);
   setTimeout(() => { if (!window.introStarted) root.classList.remove("is-loading"); }, 8000);   // スクリプトが動かなかったときの保険
 })();

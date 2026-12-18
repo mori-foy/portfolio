@@ -69,7 +69,7 @@ vec3 dotColor(float r){
 }
 
 // 2枚の画像は、中央のタワーと地平線が同じ位置に重なるようにそろえ、タワーを画面の左右中央に置く
-const vec2 TOWER0 = vec2(0.4700, 0.5586);   // 東京タワー
+const vec2 TOWER0 = vec2(0.4995, 0.4940);   // 東京タワー
 const vec2 TOWER1 = vec2(0.5205, 0.5146);   // 未来の街の塔
 // 画像を画面いっぱいに(はみ出す分は切る)。マウスでわずかに視差
 vec2 coverUV(vec2 uv){
@@ -77,7 +77,8 @@ vec2 coverUV(vec2 uv){
   vec2 s = ra > ri ? vec2(1.0, ri / ra) : vec2(ra / ri, 1.0);
   s *= 0.87;                                   // 揺れても端が見えないよう少し拡大
   // 空を多く見せる: 画像を下にずらす。上にはみ出した分は画像の一番上の空の色が続く
-  float cy = 0.65;
+  // 横長の画面では、タワーの足元まで入るように景色を少し持ち上げる
+  float cy = min(0.65, 0.362 + s.y * 0.5);
   vec2 sway = vec2(sin(uT * 0.13), cos(uT * 0.09)) * vec2(0.004 * min(1.0, ra), 0.010);   // 何もしなくてもゆっくり漂う(タワーが中央から離れないよう横は小さく)
   return (uv - 0.5) * s + vec2(TOWER1.x, cy) + (uMouse - 0.5) * vec2(-0.06, 0.035) + sway + uPan;   // マウスで大きめに揺れる
 }
@@ -88,7 +89,7 @@ vec3 img(vec2 uv){
   if(uMix >= 1.0) return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb;
   vec2 d = uv - TOWER1;
   // 東京はできるだけ引きで見せる(画像の端が見えないぎりぎりまで。縦長の画面ほど引ける)
-  float wide = min(1.6, 0.47 / (0.042 + 0.435 * min(1.0, uRes.x / uRes.y)));
+  float wide = min(1.45, 0.497 / (0.036 + 0.435 * min(1.0, uRes.x / uRes.y)));
   vec2 ta = TOWER0 + d * wide;
   vec3 a = texture2D(uImg0, clamp(ta, 0.001, 0.999)).rgb;
   // 画像より上は一番上の空の色を続ける。縦すじが出ないよう、横方向だけならす
@@ -248,7 +249,7 @@ void main(){
           if (intro) { intro.start = performance.now(); gl.uniform1f(uReady, 1); }
         };
         tokyo.onerror = () => { if (intro) { intro.noTokyo = loaded.tokyo = true; gl.uniform1f(uMix, 1); if (loaded.city) gl.uniform1f(uReady, 1); } };
-        tokyo.src = "assets/loading_tokyo.webp";
+        tokyo.src = "assets/loading_tokyo.webp?v=2";
         document.fonts.ready.then(() => { loaded.fonts = true; });
         // 読み込み中はスクロールさせない
         const hold = (e) => { if (root.classList.contains("is-loading")) e.preventDefault(); };
