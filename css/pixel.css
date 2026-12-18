@@ -391,3 +391,11 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 /* 街が透けて見える分、薄い文字は少し濃くして読みやすく */
 .veil { --ink-soft: #625e73; }
 .veil .history li > span:first-child, .veil .mini-title { color: #3f7fae; }
+
+/* 「fNIRSとは」の装置の写真: PCは右、スマホは上 */
+.wp-term { display: flow-root; }
+.wp-term-fig { float: right; width: min(40%, 300px); margin: 2px 0 10px 26px; }
+.wp-term-fig img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.wp-term-fig figcaption { margin-top: 8px; font-size: 0.74rem; line-height: 1.6; color: var(--ink-soft); }
+.wp-term-fig figcaption a { color: #3f8fb0; text-decoration: underline; }
+@media (max-width: 640px) { .wp-term-fig { float: none; width: 100%; margin: 0 0 18px; } }
