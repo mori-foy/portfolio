@@ -165,3 +165,25 @@ body {
 ::selection { background: var(--pastel-blue); }
 .progress-bar { background: linear-gradient(90deg, var(--pastel-blue), var(--accent-sky), var(--accent)); }
 .wp-hero { background: linear-gradient(160deg, #ffffff, #e6f3fa 60%, #d3ecf6); }
+
+/* ============================================================
+   トップページ: Heroの街を画面に固定し、帯から下の内容がその上を流れる
+   帯より下には白い半透明の層(.veil)を敷いて、文字や作品を見やすくする
+   ============================================================ */
+.hero-gl {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+}
+body:has(.hero-gl) .blobs { display: none; }        /* 街の上に色のもやを重ねない */
+.marquee-wrap { position: relative; z-index: 1; }
+.veil {
+  position: relative;
+  background-color: rgba(246, 249, 252, 0.86);
+  background-image: radial-gradient(rgba(80, 150, 200, 0.16) 0.8px, transparent 1.1px);
+  background-size: 14px 14px;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.9);
+}
+body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }

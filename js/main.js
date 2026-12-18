@@ -207,7 +207,8 @@ void main(){
       }
 
       resize();
-      window.addEventListener("resize", resize);
+      // サイズ変更でキャンバスが消えるので、止まっていても1枚描き直す
+      window.addEventListener("resize", () => { resize(); if (!running) frame(performance.now()); });
 
       if (REDUCED) {
         frame(t0 + 24000); // one static frame
@@ -228,7 +229,7 @@ void main(){
             else cancelAnimationFrame(rafId);
           },
           { threshold: 0.02 }
-        ).observe(glCanvas);
+        ).observe(hero);   // 街は画面に固定。Heroが見えている間だけ動かし、それ以外は最後の1枚のまま止める
         document.addEventListener("visibilitychange", () => {
           if (document.hidden) {
             running = false;
