@@ -20,8 +20,25 @@
       if (tag === current) a.setAttribute("aria-current", "page");
       return a;
     });
-    list.replaceChildren(...links);
+    // 2段に交互に振り分けて、はみ出た分は横スライドで見せる
+    const rows = [0, 1].map((r) => {
+      const row = document.createElement("div");
+      row.className = "tag-row";
+      row.append(...links.filter((_, i) => i % 2 === r));
+      return row;
+    });
+    list.replaceChildren(...rows);
+    const now = list.querySelector("[aria-current]");
+    if (now) list.scrollLeft += now.getBoundingClientRect().left - list.getBoundingClientRect().left - 24;
+    updateFade();
   };
+
+  // 右に続きがある間だけ、右端をうっすら消して「まだある」ことを伝える
+  const updateFade = () => {
+    list.classList.toggle("has-more", list.scrollLeft + list.clientWidth < list.scrollWidth - 4);
+  };
+  list.addEventListener("scroll", updateFade, { passive: true });
+  window.addEventListener("resize", updateFade);
 
   if (!grid) {
     renderTags([...document.querySelectorAll(".work-card")]);

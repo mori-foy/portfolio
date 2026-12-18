@@ -344,7 +344,20 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
 /* ------------------------------------------------------------
    タグのボタン(About)と、タグ別の一覧ページ(tags.html)
    ------------------------------------------------------------ */
-.tag-list { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.about-grid > *, .tag-page { min-width: 0; }
+.tag-list {
+  display: flex; flex-direction: column; gap: 10px;
+  overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  padding: 8px 4px 12px; margin: -8px -4px 0;
+  scrollbar-width: thin; scrollbar-color: rgba(63, 143, 176, 0.45) transparent;
+}
+.tag-list.has-more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.tag-row { display: flex; gap: 8px; width: max-content; padding-right: 8px; }
+.tag-row .tag-btn { flex: none; white-space: nowrap; }
+@media (hover: none) { .tag-list { scrollbar-width: none; } .tag-list::-webkit-scrollbar { display: none; } }
+/* タグの下と Projects の間を詰める */
+#about { padding-bottom: clamp(24px, 4vh, 40px); }
+#works { padding-top: clamp(48px, 7vh, 72px); }
 .tag-btn {
   display: inline-block;
   padding: 7px 14px; border-radius: 999px;
