@@ -187,3 +187,8 @@ body:has(.hero-gl) .blobs { display: none; }        /* 街の上に色のもや�
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.9);
 }
 body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
+
+/* Project Info: すりガラスのパネルにしたので、内側に余白をとる(左端に文字が密着しないように) */
+.wp-info { padding: 6px clamp(18px, 3vw, 28px); border-radius: 16px; }
+.wp-info > div:last-child { border-bottom: 0; }
+@media (max-width: 520px) { .wp-info > div { gap: 14px; } }
