@@ -480,7 +480,7 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .loader { display: none; }
 .is-loading .loader {
   display: block; position: absolute; z-index: 3;
-  right: 0; margin-top: 6px; width: min(230px, 60vw);   /* top は指定しない = 名前のすぐ下 */
+  right: 0; margin-top: 6px; width: var(--name-w, 140px); white-space: nowrap;   /* top は指定しない = 名前のすぐ下 */
   font-family: "Space Mono", monospace; font-size: 0.76rem; letter-spacing: 0.16em; color: #fff; text-shadow: 0 1px 6px rgba(10, 40, 90, 0.45);
   transition: opacity 0.4s ease;
 }
@@ -511,3 +511,16 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .had-intro .hero-name .line-inner { transform: none; transition: none; }
 .had-intro .hero-name { transition: color 0.6s ease, text-shadow 0.6s ease; }
 .is-loading .hero-name { color: #fff; text-shadow: 0 1px 8px rgba(10, 40, 90, 0.5); }
+
+/* ローディング中だけ、名前から走る「今の自分」へ伸びる矢印(位置は js/main.js で計算) */
+.name-arrow { display: none; }
+.is-loading .name-arrow {
+  display: block; position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none;
+  fill: #fff; filter: drop-shadow(0 0 3px rgba(10, 40, 90, 0.75)); transition: opacity 0.4s ease;
+}
+.name-arrow-line { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.name-arrow rect, .name-arrow-tip { opacity: 0; }
+.name-arrow.is-on rect { opacity: 1; }
+.name-arrow.is-on .name-arrow-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.3s; }
+.name-arrow.is-on .name-arrow-tip { opacity: 1; transition: opacity 0.15s linear 1.3s; }
+.is-morphing .name-arrow { opacity: 0; }

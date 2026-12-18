@@ -282,6 +282,35 @@ void main(){
         runnerNext.style.clipPath = `inset(0 ${cut(b.right - x, b.width)}px 0 0)`;
       }
 
+      // ローディング中だけ、名前から「今の自分」へ矢印を伸ばす(Hero では消える)
+      if (intro) {
+        const hero = document.querySelector(".hero");
+        const lines = [...document.querySelectorAll(".hero-name .line-inner")];
+        const NS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("class", "name-arrow");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = '<rect width="5" height="5"/><path class="name-arrow-line" pathLength="1"/><path class="name-arrow-tip" d="M0 0 -10 -5.5V5.5Z"/>';
+        const [dot, line, tip] = svg.children;
+        const place = () => {
+          if (!root.classList.contains("is-loading")) return;
+          const h = hero.getBoundingClientRect(), r = runnerNow.getBoundingClientRect();
+          const last = lines[lines.length - 1].getBoundingClientRect();
+          const left = Math.min(...lines.map((el) => el.getBoundingClientRect().left));
+          hero.style.setProperty("--name-w", `${last.right - left}px`);   // LOADING のバーを名前の幅にそろえ、線と重ならないように
+          const x0 = Math.round(left - h.left - 8), y0 = Math.round(last.top + last.height / 2 - h.top);
+          const x2 = Math.round(r.left - h.left + r.width * 0.29 - 1);            // 顔に当たる位置
+          const y2 = Math.round(r.bottom - h.top - r.width * 0.78);               // 頭の高さ(GIF は正方形)
+          const x1 = Math.min(x0 - (h.width < 640 ? 10 : 18), x2 - 30);   // スマホは中央の東京タワーに重ならないよう名前に寄せる
+          dot.setAttribute("x", x0 - 2.5); dot.setAttribute("y", y0 - 2.5);
+          line.setAttribute("d", `M${x0} ${y0}H${x1}V${y2}H${x2 - 8}`);
+          tip.setAttribute("transform", `translate(${x2} ${y2})`);
+        };
+        hero.append(svg);
+        document.fonts.ready.then(() => { place(); svg.classList.add("is-on"); });
+        window.addEventListener("resize", place);
+      }
+
       function stepIntro(now) {
         const t = now - intro.start;
         if (!intro.morph) {
