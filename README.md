@@ -25,7 +25,7 @@ index.html          トップページ(About / Projects / Contact)
 works/               各プロジェクトの詳細ページ
   uchinoko.html        うちの子製作所
   senryu.html          川柳なう。
-  research-ui.html     対象が先か、操作が先か(論文: Journal of the Science of Design)
+  research-ui.html     Object-first or Task-first?(論文: Journal of the Science of Design)
   tcusmart.html        TCU smart
   tekurun.html         テクルン
   wordwolf.html        ゲームで企業文化を可視化

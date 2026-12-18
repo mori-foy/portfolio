@@ -210,6 +210,7 @@ body {
 body.hero-in .line-inner { transform: translateY(0); }
 
 /* split letters (section titles) */
+.split-word { display: inline-block; white-space: nowrap; }
 [data-split] .ch {
   display: inline-block;
   opacity: 0;

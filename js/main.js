@@ -256,12 +256,27 @@ void main(){
   document.querySelectorAll("[data-split]").forEach((el) => {
     const text = el.textContent;
     el.textContent = "";
+    // data-split-words: 単語の途中(ハイフンの前後など)で改行しないよう、単語ごとにまとめる
+    const byWord = el.hasAttribute("data-split-words");
+    let target = el;
     [...text].forEach((ch, i) => {
+      if (byWord) {
+        if (ch === " ") {
+          el.appendChild(document.createTextNode(" "));
+          target = el;
+          return;
+        }
+        if (target === el) {
+          target = document.createElement("span");
+          target.className = "split-word";
+          el.appendChild(target);
+        }
+      }
       const span = document.createElement("span");
       span.className = "ch";
       span.style.setProperty("--i", i);
-      span.textContent = ch === " " ? " " : ch;
-      el.appendChild(span);
+      span.textContent = ch === " " ? "\u00A0" : ch;
+      target.appendChild(span);
     });
   });
 
