@@ -325,3 +325,18 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
 .wp-lineage .wp-origin-img[src*="bereal"] { object-fit: contain; background: #06243a; }
 .wp-lineage-2 { grid-template-columns: 1fr auto 1fr; max-width: 620px; margin-left: auto; margin-right: auto; }
 @media (max-width: 768px) { .wp-lineage-2 { grid-template-columns: 1fr; } }
+
+/* スマホ: ラベルと文を必ず同じ行に並べ、長い文は枠の中で折り返す */
+@media (max-width: 768px) {
+  .wp-hiw { grid-template-columns: minmax(0, max-content); }
+  .wp-hiw > div { flex-wrap: nowrap; gap: 8px; }
+  .wp-hiw-label { flex: none; }
+  .wp-hiw-text { min-width: 0; border-radius: 18px; line-height: 1.6; }
+  .wp-hiw-tail { flex: none; }
+  /* 番号つきの手順: 番号 | 文、説明は文の下 */
+  .wp-steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .wp-steps > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 5px; align-items: center; }
+  .wp-steps .wp-hiw-label { width: 2.6em; }
+  .wp-steps .wp-hiw-text { justify-self: start; }
+  .wp-steps .wp-hiw-tail { grid-column: 2; line-height: 1.6; }
+}
