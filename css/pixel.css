@@ -94,7 +94,8 @@ body {
 .marquee-track { font-family: var(--font-future); }   /* 名前・見出しと同じ Michroma にそろえる */
 .nav a { letter-spacing: 0.08em; }
 .marquee { background: rgba(253, 253, 253, 0.5); backdrop-filter: blur(6px); }
-.marquee-track { font-weight: 400; letter-spacing: 0.16em; }
+.marquee-track { font-weight: 400; letter-spacing: 0.16em; font-size: 0.72rem; }
+@media (max-width: 520px) { .marquee-track { font-size: 0.56rem; } }
 
 /* セクション見出し: [01] ABOUT ───── のように、地平線のような点線を伸ばす */
 .section-head { align-items: center; }
