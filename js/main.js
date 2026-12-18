@@ -85,13 +85,17 @@ void main(){
     col += max(bl - 0.62, 0.0) * 0.55;
     // サイトのパステルに少し寄せる
     col = mix(col, col * vec3(0.96, 0.95, 1.04) + vec3(0.02, 0.01, 0.04), 0.6);
+    // コントラストを弱めて、白っぽく淡い背景にする
+    float lum = dot(col, vec3(0.299, 0.587, 0.114));
+    col = mix(vec3(lum), col, 0.65);                          // 彩度を少し下げる
+    col = mix(col, vec3(0.97, 0.97, 0.985), 0.48);            // 白を重ねて淡く
     // 左上の文字の後ろだけ、ほんのり明るくして読みやすく
     float wash = smoothstep(0.7, 0.05, distance(vec2(uv.x * asp, uv.y), vec2(0.10 * asp, 0.78)));
     col = mix(col, vec3(0.975, 0.975, 0.99), wash * 0.6);
     // 周辺減光
-    col *= mix(0.86, 1.0, smoothstep(1.05, 0.35, distance(uv, vec2(0.5))));
+    col *= mix(0.94, 1.0, smoothstep(1.05, 0.35, distance(uv, vec2(0.5))));
     // 走査線(動かない)
-    col *= 1.0 - 0.035 * mod(fc.y, 2.0);
+    col *= 1.0 - 0.02 * mod(fc.y, 2.0);
     // ドットのディザで色数を減らす
     const float LVI = 14.0;
     col = floor(col * LVI + bayer4(fc)) / LVI;
