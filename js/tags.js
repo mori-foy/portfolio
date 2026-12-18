@@ -11,8 +11,9 @@
   const renderTags = (cards, current) => {
     const counts = new Map();
     cards.forEach((c) => tagsOf(c).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
-    // 作品の多いタグから順に(同数なら登場順)
-    const links = [...counts].sort((a, b) => b[1] - a[1]).map(([tag]) => {
+    // 先頭に固定するタグ → 作品の多いタグの順(同数なら登場順)
+    const pinned = (t) => (t === "AI不使用" ? 1 : 0);
+    const links = [...counts].sort((a, b) => pinned(b[0]) - pinned(a[0]) || b[1] - a[1]).map(([tag]) => {
       const a = document.createElement("a");
       a.className = "tag-btn";
       a.href = (grid ? "#" : "tags.html#") + encodeURIComponent(tag);
