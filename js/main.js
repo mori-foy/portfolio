@@ -48,10 +48,9 @@ float hash(float n){ return fract(sin(n * 91.3458) * 47453.5453); }
 
 // 降ってくるドットの色(パステルを少しだけ濃くしたもの)
 vec3 dotColor(float r){
-  if(r < 0.30) return vec3(0.616, 0.722, 0.910);  // accent
-  if(r < 0.55) return vec3(0.435, 0.796, 0.878);  // sky
-  if(r < 0.80) return vec3(0.722, 0.643, 0.906);  // lavender
-  return vec3(0.910, 0.627, 0.784);               // pink
+  if(r < 0.40) return vec3(0.616, 0.722, 0.910);  // accent
+  if(r < 0.70) return vec3(0.435, 0.796, 0.878);  // sky
+  return vec3(0.722, 0.643, 0.906);               // lavender(ピンクは使わない)
 }
 
 // 画像を画面いっぱいに(はみ出す分は切る)。マウスでわずかに視差
@@ -113,7 +112,7 @@ void main(){
     float fi = float(i);
     float cell = mix(9.0, 38.0, z);                 // 粒の間隔
     float u = z > 0.5 ? 2.0 : 1.0;                  // 1マスの大きさ(手前は2倍)
-    bool star = z > 0.7;                             // 手前の粒はゲームのキラッとした十字
+    bool star = false;                               // 十字は使わず、すべて一粒の四角
     float sz = star ? 3.0 * u : u;
     float spd = mix(3.0, 26.0, z * z);              // 落ちる速さ
     vec2 q = fc + floor((uMouse - 0.5) * uRes * mix(0.004, 0.07, z * z));
