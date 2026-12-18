@@ -38,3 +38,8 @@ img[src$=".gif"], .marquee-runner { image-rendering: pixelated; }
           mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
 }
 
+
+/* ------------------------------------------------------------
+   Heroより下の背景は暗めに(カードやパネルの白が浮き立つように)
+   ------------------------------------------------------------ */
+body { background: #dcd9e6; }
