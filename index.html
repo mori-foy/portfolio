@@ -13,7 +13,7 @@
   const inside = type === "navigate" && document.referrer.startsWith(location.origin + "/");
   if (location.hash.length > 1 || type === "back_forward" || inside || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const root = document.documentElement;
-  root.classList.add("is-loading");
+  root.classList.add("is-loading", "had-intro");
   const pre = document.createElement("link");
   pre.rel = "preload"; pre.as = "image"; pre.href = "assets/loading_tokyo.webp?v=2";
   document.head.append(pre);
@@ -58,11 +58,6 @@
     <canvas id="heroGL" class="hero-gl" aria-hidden="true"></canvas>
 
     <div class="hero-copy">
-      <!-- ローディング表示(背景の東京の街は heroGL に描く) -->
-      <div class="loader" aria-hidden="true">
-        <p>Loading <span id="loaderNum">000</span>%</p>
-        <i><b id="loaderBar"></b></i>
-      </div>
       <p class="hero-kicker">
         <span class="line" style="--d: 0s"><span class="line-inner">Portfolio — 2026</span></span>
       </p>
@@ -70,6 +65,11 @@
         <span class="line" style="--d: 0.1s"><span class="line-inner">Minami</span></span>
         <span class="line" style="--d: 0.2s"><span class="line-inner">Morikawa</span></span>
       </h1>
+      <!-- ローディング表示(背景の東京の街は heroGL に描く)。名前はローディング中から同じ位置に出しておく -->
+      <div class="loader" aria-hidden="true">
+        <p>Loading <span id="loaderNum">000</span>%</p>
+        <i><b id="loaderBar"></b></i>
+      </div>
       <p class="hero-roles">
         <span class="line" style="--d: 0.32s"><span class="line-inner">Planning / UX Research / Prototyping</span></span>
         <span class="line" style="--d: 0.4s"><span class="line-inner">Tokyo, Japan — Available for work</span></span>
