@@ -459,3 +459,13 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 /* 手書き文字の動画は上下に大きな余白が焼き込まれているので、文字のある高さだけを見せる */
 .about-policy-img { aspect-ratio: 898 / 200; object-fit: cover; object-position: 50% 46%; margin-top: 40px; }
 @media (max-width: 860px) { .about-policy-img { margin-top: 22px; } }
+
+/* スマホ: 画像を横幅いっぱいに大きく見せ、その下に説明文(カクミツの 05) */
+@media (max-width: 640px) {
+  .wp-ui-stack { gap: 40px; }
+  .wp-ui-stack .wp-ui-row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wp-ui-stack .wp-ui-callout { padding: 14px 16px; }
+  .wp-ui-stack .wp-ui-row-rev .wp-ui-shot { order: 0; }
+  .wp-ui-stack .wp-ui-callout h4 { font-size: 0.95rem; margin-bottom: 6px; text-wrap: balance; word-break: auto-phrase; }
+  .wp-ui-stack .wp-ui-callout p { font-size: 0.86rem; line-height: 1.75; }
+}
