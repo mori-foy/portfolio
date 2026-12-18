@@ -87,7 +87,18 @@ float gM = 1.0;                             // このドットがどちらの街
 vec3 img(vec2 uv){
   if(uMix >= 1.0) return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb;
   vec2 d = uv - TOWER1;
-  vec3 a = texture2D(uImg0, clamp(TOWER0 + d * 0.94, 0.001, 0.999)).rgb;
+  // 東京はできるだけ引きで見せる(画像の端が見えないぎりぎりまで。縦長の画面ほど引ける)
+  float wide = min(1.6, 0.47 / (0.0625 + 0.44 * min(1.0, uRes.x / uRes.y)));
+  vec2 ta = TOWER0 + d * wide;
+  vec3 a = texture2D(uImg0, clamp(ta, 0.001, 0.999)).rgb;
+  // 画像より上は一番上の空の色を続ける。縦すじが出ないよう、横方向だけならす
+  float over = smoothstep(0.92, 1.0, ta.y);
+  if(over > 0.0){
+    vec2 t = vec2(ta.x, min(ta.y, 0.992));
+    vec3 m = vec3(0.0);
+    for(int i = -4; i <= 4; i++) m += texture2D(uImg0, clamp(t + vec2(float(i) * 0.021, 0.0), 0.001, 0.999)).rgb;
+    a = mix(a, m / 9.0, over);
+  }
   vec3 b = texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb;
   return mix(a, b, gM);
 }
