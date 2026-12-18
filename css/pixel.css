@@ -127,42 +127,19 @@ body {
 .mini-title { font-weight: 700; letter-spacing: 0.2em; }
 .mini-title::before { content: "// "; opacity: 0.55; }
 
-/* 写真の枠: 外側にガラスのような細い二重線 + 四隅に照準のようなかぎ括弧
-   (写真の上には、四隅の小さな線しか重ねない) */
+/* 写真の枠: 外側にガラスのような細い二重線(写真の上には何も重ねない) */
 .work-thumb, .about-photo, .wp-hero, .wp-shot img {
   outline: 1px solid rgba(255, 255, 255, 0.85);
   outline-offset: 5px;
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.18), 0 18px 40px rgba(111, 140, 200, 0.22);
 }
-.work-thumb::after, .about-photo::after, .wp-hero::after {
-  content: "";
-  position: absolute;
-  inset: 10px;
-  z-index: 2;
-  pointer-events: none;
-  --c: rgba(255, 255, 255, 0.95);
-  --l: 16px;
-  background:
-    linear-gradient(var(--c), var(--c)) top left / var(--l) 1.5px no-repeat,
-    linear-gradient(var(--c), var(--c)) top left / 1.5px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / var(--l) 1.5px no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / 1.5px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1.5px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / 1.5px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1.5px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / 1.5px var(--l) no-repeat;
-  filter: drop-shadow(0 0 1px rgba(74, 70, 85, 0.35));
-  transition: inset 0.3s ease;
-}
 .wp-hero { position: relative; }
-.about-photo::after { z-index: 3; }
-/* ホバー: 傾けずに浮かせ、照準が少し寄る */
+/* ホバー: 傾けずに浮かせて、水色に光る */
 .work-card:hover .work-thumb {
   transform: translateY(-6px);
   outline-color: var(--accent-sky);
   box-shadow: 0 0 0 6px rgba(111, 203, 224, 0.18), 0 0 24px rgba(111, 203, 224, 0.35), 0 22px 40px rgba(111, 140, 200, 0.28);
 }
-.work-card:hover .work-thumb::after { inset: 6px; }
 .featured-badge { z-index: 3; font-family: var(--font-hud); letter-spacing: 0.18em; }
 
 /* パネル類: 白いすりガラス */
@@ -186,9 +163,6 @@ body {
 }
 .wp-title { font-family: var(--font-future); font-weight: 400; letter-spacing: 0.05em; }
 
-@media (prefers-reduced-motion: reduce) {
-  .work-thumb::after { transition: none; }
-}
 .wp-section h2 .wp-section-num { color: var(--accent-sky); opacity: 1; font-family: var(--font-hud); }
 
 /* 残っていたピンク・ラベンダーのグラデーションを、白と水色に */
