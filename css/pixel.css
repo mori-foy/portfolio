@@ -481,12 +481,12 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .is-loading .loader {
   display: block; position: absolute; z-index: 3;
   left: 0; top: 0; width: min(230px, 60vw);
-  font-family: "Space Mono", monospace; font-size: 0.76rem; letter-spacing: 0.16em; color: var(--ink);
+  font-family: "Space Mono", monospace; font-size: 0.76rem; letter-spacing: 0.16em; color: #fff; text-shadow: 0 1px 6px rgba(10, 40, 90, 0.45);
   transition: opacity 0.4s ease;
 }
 .loader p { margin: 0 0 10px; text-transform: uppercase; }
-.loader i { display: block; height: 2px; background: rgba(74, 70, 85, 0.18); }
-.loader b { display: block; height: 100%; background: #005cff; transform: scaleX(0); transform-origin: left; }
+.loader i { display: block; height: 2px; background: rgba(255, 255, 255, 0.35); }
+.loader b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
 .is-morphing .loader { opacity: 0; }
 .site-header, .scroll-hint, .marquee-wrap, .veil, .site-footer { transition: opacity 0.9s ease; }
 .is-loading .site-header, .is-loading .scroll-hint, .is-loading .marquee-wrap, .is-loading .veil, .is-loading .site-footer, .is-loading .progress-bar { opacity: 0; pointer-events: none; }

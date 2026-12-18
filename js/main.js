@@ -50,7 +50,6 @@ uniform vec2 uImgSize;
 uniform float uReady;
 uniform sampler2D uImg0;   // ローディング画面の東京
 uniform float uMix;        // 0=東京 → 1=未来の街
-uniform vec2 uZoom;        // 寄り具合(x=東京, y=未来の街)
 
 float bayer4(vec2 f){
   vec2 c = mod(floor(f), 4.0);
@@ -88,8 +87,8 @@ float gM = 1.0;                             // このドットがどちらの街
 vec3 img(vec2 uv){
   if(uMix >= 1.0) return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb;
   vec2 d = uv - TOWER1;
-  vec3 a = texture2D(uImg0, clamp(TOWER0 + d * uZoom.x, 0.001, 0.999)).rgb;
-  vec3 b = texture2D(uImg, clamp(TOWER1 + d * uZoom.y, 0.001, 0.999)).rgb;
+  vec3 a = texture2D(uImg0, clamp(TOWER0 + d * 0.94, 0.001, 0.999)).rgb;
+  vec3 b = texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb;
   return mix(a, b, gM);
 }
 
@@ -117,16 +116,17 @@ void main(){
     // 光のにじみ: 周りの明るいところをぼんやり足す
     vec3 bl = (img(tuv + px * vec2(4.0, 0.0)) + img(tuv - px * vec2(4.0, 0.0))
              + img(tuv + px * vec2(0.0, 4.0)) + img(tuv - px * vec2(0.0, 4.0))) * 0.25;
-    col += max(bl - 0.62, 0.0) * 0.55;
+    // ここから「白っぽく淡くする」加工は未来の街だけ(gM=1)。東京は写真の色のまま、ドットだけかける
+    col += max(bl - 0.62, 0.0) * 0.55 * gM;
     // サイトのパステルに少し寄せる
-    col = mix(col, col * vec3(0.96, 0.95, 1.04) + vec3(0.02, 0.01, 0.04), 0.6);
+    col = mix(col, col * vec3(0.96, 0.95, 1.04) + vec3(0.02, 0.01, 0.04), 0.6 * gM);
     // コントラストを弱めて、白っぽく淡い背景にする
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
-    col = mix(vec3(lum), col, 0.8);                           // 彩度を少し下げる
-    col = mix(col, vec3(0.97, 0.97, 0.985), 0.28);            // 白を重ねて淡く
+    col = mix(vec3(lum), col, mix(1.0, 0.8, gM));                           // 彩度を少し下げる
+    col = mix(col, vec3(0.97, 0.97, 0.985), 0.28 * gM);            // 白を重ねて淡く
     // 左上の文字の後ろだけ、ほんのり明るくして読みやすく
     float wash = smoothstep(0.7, 0.05, distance(vec2(uv.x * asp, uv.y), vec2(0.10 * asp, 0.78)));
-    col = mix(col, vec3(0.975, 0.975, 0.99), wash * 0.6);
+    col = mix(col, vec3(0.975, 0.975, 0.99), wash * 0.6 * gM);
     // 周辺減光
     col *= mix(0.94, 1.0, smoothstep(1.05, 0.35, distance(uv, vec2(0.5))));
     // 走査線(動かない)
@@ -194,10 +194,8 @@ void main(){
       gl.uniform1i(gl.getUniformLocation(prog, "uImg"), 0);
       gl.uniform1f(uReady, 0);
       const uMix = gl.getUniformLocation(prog, "uMix");
-      const uZoom = gl.getUniformLocation(prog, "uZoom");
       gl.uniform1i(gl.getUniformLocation(prog, "uImg0"), 1);
       gl.uniform1f(uMix, introOn ? 0 : 1);
-      gl.uniform2f(uZoom, 1, 1);
 
       // 背景画像を読み込んでテクスチャにする
       const loaded = { tokyo: false, city: false, fonts: false };
@@ -226,9 +224,9 @@ void main(){
 
       /* ---------- ローディング画面 → Hero ----------
          1. 今の東京の街を、Heroと同じドットの表現で見せる(数字は実際の読み込み具合)
-         2. 読み込みが済んだら、タワーへ寄りながらドット単位で未来の街に置き換わる
+         2. 読み込みが済んだら、タワーを起点にドット単位で未来の街に置き換わる
          3. 途中から名前とメニューが現れて、そのまま Hero になる */
-      const MIN_SHOW = 2000, MAX_WAIT = 7000, MORPH = 2400;
+      const MIN_SHOW = 3200, MAX_WAIT = 8000, MORPH = 2400;
       let intro = introOn ? { start: performance.now(), shown: 0, morph: 0, noTokyo: false } : null;
       if (intro) {
         window.introStarted = true;
@@ -262,17 +260,13 @@ void main(){
           intro.shown = Math.max(intro.shown, Math.min(goal, intro.shown + 0.03));   // 数字は飛ばさず、戻さない
           loaderNum.textContent = String(Math.round(intro.shown * 100)).padStart(3, "0");
           loaderBar.style.transform = `scaleX(${intro.shown})`;
-          gl.uniform2f(uZoom, 0.94 - 0.08 * Math.min(t / MIN_SHOW, 1), 1);
           if (intro.shown >= 0.995) { intro.morph = now; root.classList.add("is-morphing"); }
           else if (t > MAX_WAIT) showSite();   // 回線がとても遅いときは先に文字を出し、街は読み込めしだい切り替える
           return;
         }
         const p = Math.min((now - intro.morph) / MORPH, 1);
         const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        if (!intro.noTokyo) {
-          gl.uniform1f(uMix, p >= 1 ? 1 : e * 0.999);
-          gl.uniform2f(uZoom, 0.86 - 0.30 * e, 1.07 - 0.07 * e);   // 東京へ寄っていき、その先に未来の街が現れる
-        }
+        if (!intro.noTokyo) gl.uniform1f(uMix, p >= 1 ? 1 : e * 0.999);
         if (p > 0.5) showSite();
         if (p >= 1) { intro.release(); intro = null; }
       }
