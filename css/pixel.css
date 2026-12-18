@@ -43,3 +43,8 @@ img[src$=".gif"], .marquee-runner { image-rendering: pixelated; }
    Heroより下の背景は暗めに(カードやパネルの白が浮き立つように)
    ------------------------------------------------------------ */
 body { background: #dcd9e6; }
+
+/* Heroの背景が写真になったので、小さい文字のまわりを白くにじませて読みやすく */
+.hero-kicker, .hero-roles, .hero-roles + *, .scroll-hint, .hero-cta {
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 14px rgba(255, 255, 255, 0.8);
+}

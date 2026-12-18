@@ -32,6 +32,9 @@ precision highp float;
 uniform vec2 uRes;
 uniform float uT;
 uniform vec2 uMouse;
+uniform sampler2D uImg;
+uniform vec2 uImgSize;
+uniform float uReady;
 
 float bayer4(vec2 f){
   vec2 c = mod(floor(f), 4.0);
@@ -51,6 +54,14 @@ vec3 dotColor(float r){
   return vec3(0.910, 0.627, 0.784);               // pink
 }
 
+// 画像を画面いっぱいに(はみ出す分は切る)。マウスでわずかに視差
+vec2 coverUV(vec2 uv){
+  float ra = uRes.x / uRes.y, ri = uImgSize.x / uImgSize.y;
+  vec2 s = ra > ri ? vec2(1.0, ri / ra) : vec2(ra / ri, 1.0);
+  return (uv - 0.5) * s * 0.96 + 0.5 + (uMouse - 0.5) * vec2(-0.02, 0.012);
+}
+vec3 img(vec2 uv){ return texture2D(uImg, clamp(uv, 0.001, 0.999)).rgb; }
+
 float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
 void main(){
@@ -59,14 +70,38 @@ void main(){
   float asp = uRes.x / uRes.y;
   vec2 p = vec2(uv.x * asp, uv.y);
 
-  // 背景: ゲームの空のように、上から下へ段々に変わるパステル。境目はドットのディザ
-  vec3 top = vec3(0.835, 0.820, 0.945);   // ラベンダー
-  vec3 mid = vec3(0.840, 0.910, 0.975);   // 水色
-  vec3 bot = vec3(0.992);                 // 白
-  float t = uv.y;
-  vec3 col = t > 0.5 ? mix(mid, top, smoothstep(0.5, 1.0, t)) : mix(bot, mid, smoothstep(0.0, 0.5, t));
-  const float LV = 40.0;
-  col = floor(col * LV + bayer4(fc)) / LV;
+  vec3 col;
+  if(uReady > 0.5){
+    // 背景画像を、参考画像のような「ドットのディザ + にじみ + 色ズレ」で描く
+    vec2 tuv = coverUV(uv);
+    vec2 px = 1.0 / uRes;
+    float ca = 0.6 * px.x;                                   // 左右の色ズレ
+    col = vec3(img(tuv + vec2(ca, 0.0)).r, img(tuv).g, img(tuv - vec2(ca, 0.0)).b);
+    // 光のにじみ: 周りの明るいところをぼんやり足す
+    vec3 bl = (img(tuv + px * vec2(4.0, 0.0)) + img(tuv - px * vec2(4.0, 0.0))
+             + img(tuv + px * vec2(0.0, 4.0)) + img(tuv - px * vec2(0.0, 4.0))) * 0.25;
+    col += max(bl - 0.62, 0.0) * 0.55;
+    // サイトのパステルに少し寄せる
+    col = mix(col, col * vec3(0.96, 0.95, 1.04) + vec3(0.02, 0.01, 0.04), 0.6);
+    // 左下の文字の後ろだけ、ほんのり明るくして読みやすく
+    float wash = smoothstep(0.85, 0.05, distance(vec2(uv.x * asp, uv.y), vec2(0.10 * asp, 0.30)));
+    col = mix(col, vec3(0.975, 0.975, 0.99), wash * 0.78);
+    // 周辺減光
+    col *= mix(0.86, 1.0, smoothstep(1.05, 0.35, distance(uv, vec2(0.5))));
+    // 走査線(動かない)
+    col *= 1.0 - 0.035 * mod(fc.y, 2.0);
+    // ドットのディザで色数を減らす
+    const float LVI = 14.0;
+    col = floor(col * LVI + bayer4(fc)) / LVI;
+  } else {
+    vec3 top = vec3(0.835, 0.820, 0.945);
+    vec3 mid = vec3(0.840, 0.910, 0.975);
+    vec3 bot = vec3(0.992);
+    float t = uv.y;
+    col = t > 0.5 ? mix(mid, top, smoothstep(0.5, 1.0, t)) : mix(bot, mid, smoothstep(0.0, 0.5, t));
+    const float LV = 40.0;
+    col = floor(col * LV + bayer4(fc)) / LV;
+  }
 
   // 一粒ずつパラパラ降るドット。奥(小さく・遅く・淡い)→手前(大きく・速く・濃い)の6層。
   // マウスを動かすと手前の層ほど大きくずれて、奥行き(視差)が出る。
@@ -126,6 +161,30 @@ void main(){
       const uRes = gl.getUniformLocation(prog, "uRes");
       const uT = gl.getUniformLocation(prog, "uT");
       const uMouse = gl.getUniformLocation(prog, "uMouse");
+      const uImgSize = gl.getUniformLocation(prog, "uImgSize");
+      const uReady = gl.getUniformLocation(prog, "uReady");
+      gl.uniform1i(gl.getUniformLocation(prog, "uImg"), 0);
+      gl.uniform1f(uReady, 0);
+
+      // 背景画像を読み込んでテクスチャにする
+      const heroImg = new Image();
+      heroImg.decoding = "async";
+      heroImg.onload = () => {
+        const tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, heroImg);
+        gl.generateMipmap(gl.TEXTURE_2D);   // 縮小時のギザギザ(モアレ)を防ぐ。画像は1024x1024
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform2f(uImgSize, heroImg.naturalWidth, heroImg.naturalHeight);
+        gl.uniform1f(uReady, 1);
+        if (!running) frame(performance.now());
+      };
+      heroImg.src = "assets/hero_city.webp";   // Heroはトップページにだけある
 
       const t0 = performance.now();
       let mx = 0.5, my = 0.5, tmx = 0.5, tmy = 0.5;
@@ -134,7 +193,7 @@ void main(){
       function resize() {
         const rect = glCanvas.getBoundingClientRect();
         // ドット絵調: 1ドット=PIXEL CSSピクセルの低解像度で描き、CSSで拡大する
-        const PIXEL = 3;
+        const PIXEL = 2;
         glCanvas.width = Math.max(1, Math.ceil(rect.width / PIXEL));
         glCanvas.height = Math.max(1, Math.ceil(rect.height / PIXEL));
         gl.viewport(0, 0, glCanvas.width, glCanvas.height);
