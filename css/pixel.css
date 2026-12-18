@@ -39,10 +39,6 @@ img[src$=".gif"], .marquee-runner { image-rendering: pixelated; }
 }
 
 
-/* ------------------------------------------------------------
-   Heroより下の背景は暗めに(カードやパネルの白が浮き立つように)
-   ------------------------------------------------------------ */
-body { background: #dcd9e6; }
 
 /* Heroの背景が写真になったので、小さい文字のまわりを白くにじませて読みやすく */
 .hero-kicker, .hero-roles, .hero-roles + *, .scroll-hint {
@@ -85,15 +81,19 @@ body { background: #dcd9e6; }
 }
 
 /* 背景: 都市の上空のもや + 設計図のような細かい点の格子 */
+/* 白基調 + 水色のアクセント。設計図のような細かい点の格子と、上から差す水色の光 */
 body {
-  background-color: #dcd9e6;
-  background-image: radial-gradient(rgba(90, 100, 150, 0.16) 0.8px, transparent 1.1px);
-  background-size: 14px 14px;
+  background-color: #f5f8fb;
+  background-image:
+    radial-gradient(rgba(80, 150, 200, 0.16) 0.8px, transparent 1.1px),
+    linear-gradient(180deg, rgba(111, 203, 224, 0.06), transparent 40%, rgba(157, 200, 232, 0.08));
+  background-size: 14px 14px, 100% 100%;
 }
-.blob-a { background: #bcd3f2; }
-.blob-b { background: #e9eef8; }
-.blob-c { background: #cfc6ee; }
-.blob-d { background: #c4e2f0; }
+.blob { opacity: 0.32; }
+.blob-a { background: #bfe3f2; }
+.blob-b { background: #ffffff; }
+.blob-c { background: #cfe4f5; }
+.blob-d { background: #b6e2ee; }
 
 /* ヘッダーとマーキー: 画面表示の文字 */
 .nav a, .marquee-track { font-family: var(--font-hud); }
@@ -190,3 +190,8 @@ body {
   .work-thumb::after { transition: none; }
 }
 .wp-section h2 .wp-section-num { color: var(--accent-sky); opacity: 1; font-family: var(--font-hud); }
+
+/* 残っていたピンク・ラベンダーのグラデーションを、白と水色に */
+::selection { background: var(--pastel-blue); }
+.progress-bar { background: linear-gradient(90deg, var(--pastel-blue), var(--accent-sky), var(--accent)); }
+.wp-hero { background: linear-gradient(160deg, #ffffff, #e6f3fa 60%, #d3ecf6); }
