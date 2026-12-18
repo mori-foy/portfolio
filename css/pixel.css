@@ -180,12 +180,12 @@ body:has(.hero-gl) .blobs { display: none; }        /* 街の上に色のもや�
 .marquee-wrap { position: relative; z-index: 1; }
 .veil {
   position: relative;
-  background-color: rgba(246, 249, 252, 0.86);
+  background-color: rgba(246, 249, 252, 0.72);
   background-image: radial-gradient(rgba(80, 150, 200, 0.16) 0.8px, transparent 1.1px);
   background-size: 14px 14px;
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.9);
 }
-body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
+body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.8); }
 
 /* Project Info: すりガラスのパネルにしたので、内側に余白をとる(左端に文字が密着しないように) */
 .wp-info { padding: 6px clamp(18px, 3vw, 28px); border-radius: 16px; }
@@ -387,3 +387,7 @@ body:has(.hero-gl) .site-footer { background: rgba(246, 249, 252, 0.92); }
 .about-faq-a .wp-inline-link { text-decoration: underline; font-weight: 700; }
 .wp-shot img[width] { height: auto; }
 html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途中を流さず直接移動 */
+
+/* 街が透けて見える分、薄い文字は少し濃くして読みやすく */
+.veil { --ink-soft: #625e73; }
+.veil .history li > span:first-child, .veil .mini-title { color: #3f7fae; }
