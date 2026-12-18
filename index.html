@@ -57,6 +57,11 @@
   <section class="hero">
     <canvas id="heroGL" class="hero-gl" aria-hidden="true"></canvas>
 
+    <!-- ローディング表示(背景の東京の街は heroGL に描く)。名前はローディング中から同じ位置に出しておく -->
+    <div class="loader" aria-hidden="true">
+      <p>Loading <span id="loaderNum">000</span>%</p>
+      <i><b id="loaderBar"></b></i>
+    </div>
     <div class="hero-copy">
       <p class="hero-kicker">
         <span class="line" style="--d: 0s"><span class="line-inner">Portfolio — 2026</span></span>
@@ -65,11 +70,6 @@
         <span class="line" style="--d: 0.1s"><span class="line-inner">Minami</span></span>
         <span class="line" style="--d: 0.2s"><span class="line-inner">Morikawa</span></span>
       </h1>
-      <!-- ローディング表示(背景の東京の街は heroGL に描く)。名前はローディング中から同じ位置に出しておく -->
-      <div class="loader" aria-hidden="true">
-        <p>Loading <span id="loaderNum">000</span>%</p>
-        <i><b id="loaderBar"></b></i>
-      </div>
       <p class="hero-roles">
         <span class="line" style="--d: 0.32s"><span class="line-inner">Planning / UX Research / Prototyping</span></span>
         <span class="line" style="--d: 0.4s"><span class="line-inner">Tokyo, Japan — Available for work</span></span>

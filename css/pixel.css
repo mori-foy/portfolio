@@ -480,7 +480,7 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .loader { display: none; }
 .is-loading .loader {
   display: block; position: absolute; z-index: 3;
-  right: 0; margin-top: 6px; width: var(--name-w, 140px); white-space: nowrap;   /* top は指定しない = 名前のすぐ下 */
+  left: clamp(20px, 7vw, 90px); margin-top: 34px; width: min(230px, 36vw); white-space: nowrap;   /* 左上。名前と同じ高さ */
   font-family: "Space Mono", monospace; font-size: 0.76rem; letter-spacing: 0.16em; color: #fff; text-shadow: 0 1px 6px rgba(10, 40, 90, 0.45);
   transition: opacity 0.4s ease;
 }
