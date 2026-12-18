@@ -51,21 +51,7 @@ vec3 dotColor(float r){
   return vec3(0.910, 0.627, 0.784);               // pink
 }
 
-// 1層ぶんのドットの雨。列ごとに速さ・開始位置・色が違う。
-// cell=列の間隔 gap=ドットの縦の間隔 sz=ドットの大きさ trail=尾の長さ(ドット数)
-float rain(vec2 fc, float cell, float gap, float sz, float speed, float trail, float seed, out float pick){
-  float colI = floor(fc.x / cell);
-  float r1 = hash(colI * 1.17 + seed);
-  float r2 = hash(colI * 3.71 + seed * 1.9);
-  pick = hash(colI * 9.13 + seed * 0.7);
-  if(r2 < 0.45 || mod(fc.x, cell) >= sz) return 0.0;
-  float py = uRes.y - fc.y;                       // 上からの距離
-  float span = uRes.y + trail * gap * 1.5;
-  float head = mod(r1 * span * 5.0 + uT * speed * (0.7 + 0.6 * r2), span);
-  float k = floor(head / gap) - floor(py / gap);  // 先頭から何個目のドットか
-  if(k < 0.0 || k >= trail || mod(py, gap) >= sz) return 0.0;
-  return 1.0 - k / trail;
-}
+float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
 void main(){
   vec2 fc = gl_FragCoord.xy;
@@ -93,12 +79,32 @@ void main(){
   const float LV = 24.0;
   col = floor(col * LV + bayer4(fc)) / LV;        // ドットの濃淡で表現
 
-  // 上から降ってくるドット(奥→手前の3層)。マウスの近くでは少し強く光る
-  float glow = smoothstep(uRes.y * 0.35, 0.0, distance(fc, uMouse * uRes));
-  float pick; float v;
-  v = rain(fc,  7.0, 4.0, 1.0, 14.0, 10.0,  1.0, pick); col = mix(col, dotColor(pick), v * 0.30 * (1.0 + glow));
-  v = rain(fc, 11.0, 6.0, 2.0, 26.0, 12.0,  7.0, pick); col = mix(col, dotColor(pick), v * 0.50 * (1.0 + 0.6 * glow));
-  v = rain(fc, 19.0, 9.0, 3.0, 45.0,  8.0, 13.0, pick); col = mix(col, dotColor(pick), min(v * 0.80 * (1.0 + 0.4 * glow), 1.0));
+  // 一粒ずつパラパラ降るドット。奥(小さく・遅く・淡い)→手前(大きく・速く・濃い)の6層。
+  // マウスを動かすと手前の層ほど大きくずれて、奥行き(視差)が出る。
+  for(int i = 0; i < 6; i++){
+    float z = float(i) / 5.0;
+    float fi = float(i);
+    float cell = mix(9.0, 38.0, z);                 // 粒の間隔
+    float sz = floor(mix(1.0, 4.0, z * z) + 0.5);   // 粒の大きさ
+    float spd = mix(5.0, 46.0, z * z);              // 落ちる速さ
+    vec2 q = fc + (uMouse - 0.5) * uRes * mix(0.004, 0.07, z * z);
+    q.x += fi * 37.0 + sin(uT * 0.25 + fi) * mix(1.0, 6.0, z);
+    q.y += uT * spd + fi * 91.0;
+    vec2 id = floor(q / cell);
+    vec2 f = q - id * cell;
+    if(h21(id + fi * 17.1) > mix(0.10, 0.20, z)) continue;   // まばらに
+    vec2 pos = floor(vec2(h21(id + 3.1), h21(id + 7.7)) * (cell - sz));
+    vec2 d = f - pos;
+    float a = mix(0.18, 0.85, z) * (0.75 + 0.25 * sin(uT * 0.8 + h21(id) * 40.0));
+    vec3 c = dotColor(h21(id + 11.3));
+    if(d.x >= 0.0 && d.x < sz && d.y >= 0.0 && d.y < sz){
+      col = mix(col, c, a);
+    } else if(z > 0.7){
+      // 手前の粒だけ、ほんのり光のにじみ
+      float g = smoothstep(sz * 2.2, 0.0, length(d - sz * 0.5));
+      col = mix(col, c, g * 0.18);
+    }
+  }
 
   gl_FragColor = vec4(min(col, vec3(0.992)), 1.0);
 }`;
