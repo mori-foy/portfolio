@@ -139,8 +139,8 @@ void main(){
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(vec3(lum), col, mix(1.0, 0.8, gM));                           // 彩度を少し下げる
     col = mix(col, vec3(0.97, 0.97, 0.985), 0.28 * gM);            // 白を重ねて淡く
-    // 左上の文字の後ろだけ、ほんのり明るくして読みやすく
-    float wash = smoothstep(0.7, 0.05, distance(vec2(uv.x * asp, uv.y), vec2(0.10 * asp, 0.78)));
+    // 右上の文字の後ろだけ、ほんのり明るくして読みやすく
+    float wash = smoothstep(0.7, 0.05, distance(vec2(uv.x * asp, uv.y), vec2(0.90 * asp, 0.78)));
     col = mix(col, vec3(0.975, 0.975, 0.99), wash * 0.6 * gM);
     // 周辺減光
     col *= mix(0.94, 1.0, smoothstep(1.05, 0.35, distance(uv, vec2(0.5))));
@@ -302,7 +302,7 @@ void main(){
         const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         if (!intro.noTokyo) gl.uniform1f(uMix, p >= 1 ? 1 : e * 0.999);
         swapRunner(e);
-        if (p > 0.5) showSite();
+        if (p > 0.72) showSite();   // 文字は右上にあるので、そこが未来の街に変わるころに出す
         if (p >= 1) {
           intro.release(); intro = null;
           root.classList.remove("is-morphing", "is-swapping");

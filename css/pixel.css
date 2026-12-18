@@ -480,7 +480,7 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
 .loader { display: none; }
 .is-loading .loader {
   display: block; position: absolute; z-index: 3;
-  left: 0; top: 0; width: min(230px, 60vw);
+  right: 0; top: 0; width: min(230px, 60vw);
   font-family: "Space Mono", monospace; font-size: 0.76rem; letter-spacing: 0.16em; color: #fff; text-shadow: 0 1px 6px rgba(10, 40, 90, 0.45);
   transition: opacity 0.4s ease;
 }
@@ -501,3 +501,8 @@ html:has(.wp-term:target) { scroll-behavior: auto; }   /* 説明の欄へは途�
   bottom: calc(100% - var(--rw) * 0.133);   /* GIF の足の下の余白ぶん下げる */
 }
 .is-loading .marquee-runner, .is-swapping .marquee-runner { clip-path: inset(0 100% 0 0); }
+
+/* Hero の文字は画面の右側に右揃え(2026-12-18)。字間の分だけ右端がずれないよう戻す */
+.hero-copy { margin-left: auto; text-align: right; }
+.hero-kicker .line { margin-right: -0.11em; }
+.hero-kicker, .hero-roles { color: #57536a; }   /* 右の空は少し暗いので濃いめに */
