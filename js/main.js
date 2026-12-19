@@ -290,17 +290,17 @@ void main(){
         const svg = document.createElementNS(NS, "svg");
         svg.setAttribute("class", "name-arrow");
         svg.setAttribute("aria-hidden", "true");
-        svg.innerHTML = '<rect width="5" height="5"/><path class="name-arrow-line" pathLength="1"/><path class="name-arrow-tip" d="M0 0 -10 -5.5V5.5Z"/>';
+        svg.innerHTML = '<rect width="3" height="3"/><path class="name-arrow-line" pathLength="1"/><path class="name-arrow-tip" d="M0 0 -7 -3.5V3.5Z"/>';
         const [dot, line, tip] = svg.children;
         const place = () => {
           if (!root.classList.contains("is-loading")) return;
           const h = hero.getBoundingClientRect(), r = runnerNow.getBoundingClientRect();
           const last = lines[lines.length - 1].getBoundingClientRect();
-          const x = Math.round(r.left - h.left + r.width * 0.47);      // 頭の真上
+          const x = Math.round(r.left - h.left + r.width * 0.47) + 0.5;   // 頭の真上(+0.5 は1pxの線をにじませないため)
           const y0 = Math.round(last.bottom - h.top + 8);              // 名前のすぐ下
           const y1 = Math.round(r.bottom - h.top - r.width * 0.965);    // 頭のてっぺん(GIF は正方形)
-          dot.setAttribute("x", x - 2.5); dot.setAttribute("y", y0 - 2.5);
-          line.setAttribute("d", `M${x} ${y0}V${y1 - 8}`);
+          dot.setAttribute("x", x - 1.5); dot.setAttribute("y", y0 - 1.5);
+          line.setAttribute("d", `M${x} ${y0}V${y1 - 6}`);
           tip.setAttribute("transform", `translate(${x} ${y1}) rotate(90)`);
         };
         hero.append(svg);
