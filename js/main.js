@@ -282,7 +282,7 @@ void main(){
         runnerNext.style.clipPath = `inset(0 ${cut(b.right - x, b.width)}px 0 0)`;
       }
 
-      // ローディング中だけ、名前から「今の自分」の頭へまっすぐ下に矢印を伸ばす(Hero では消える)
+      // ローディング中だけ、名前から「今の自分」の頭へまっすぐ下に線を伸ばす(先は丸)(Hero では消える)
       if (intro) {
         const hero = document.querySelector(".hero");
         const lines = [...document.querySelectorAll(".hero-name .line-inner")];
@@ -290,7 +290,7 @@ void main(){
         const svg = document.createElementNS(NS, "svg");
         svg.setAttribute("class", "name-arrow");
         svg.setAttribute("aria-hidden", "true");
-        svg.innerHTML = '<rect width="3" height="3"/><path class="name-arrow-line" pathLength="1"/><path class="name-arrow-tip" d="M0 0 -7 -3.5V3.5Z"/>';
+        svg.innerHTML = '<circle class="name-arrow-dot" r="1.5"/><path class="name-arrow-line" pathLength="1"/><circle class="name-arrow-tip" r="4"/>';
         const [dot, line, tip] = svg.children;
         const place = () => {
           if (!root.classList.contains("is-loading")) return;
@@ -299,9 +299,9 @@ void main(){
           const x = Math.round(r.left - h.left + r.width * 0.47) + 0.5;   // 頭の真上(+0.5 は1pxの線をにじませないため)
           const y0 = Math.round(last.bottom - h.top + 8);              // 名前のすぐ下
           const y1 = Math.round(r.bottom - h.top - r.width * 0.965);    // 頭のてっぺん(GIF は正方形)
-          dot.setAttribute("x", x - 1.5); dot.setAttribute("y", y0 - 1.5);
-          line.setAttribute("d", `M${x} ${y0}V${y1 - 6}`);
-          tip.setAttribute("transform", `translate(${x} ${y1}) rotate(90)`);
+          dot.setAttribute("cx", x); dot.setAttribute("cy", y0);
+          line.setAttribute("d", `M${x} ${y0}V${y1 - 4}`);
+          tip.setAttribute("cx", x); tip.setAttribute("cy", y1 - 4);
         };
         hero.append(svg);
         document.fonts.ready.then(() => { place(); svg.classList.add("is-on"); });
